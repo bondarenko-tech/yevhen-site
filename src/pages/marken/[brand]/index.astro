@@ -4,6 +4,7 @@ export const prerender = true;
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { slugify as makeSlug } from "../../../lib/slugify";
+import { getRedirectSources } from "../../../lib/redirects";
 
 export async function getStaticPaths() {
   const produkte = await getCollection("produkte");
@@ -117,12 +118,8 @@ const categories = Array.from(
   )
 ).sort((a, b) => a.localeCompare(b, "de"));
 
-// These category URLs already redirect to their parent brand page.
-const redirectedCategoryPaths = new Set([
-  "/marken/amazon/sonstiges/",
-  "/marken/medion/sonstiges/",
-  "/marken/technisat/smart-home/",
-]);
+// Do not link to category URLs that redirect to another page.
+const redirectedCategoryPaths = await getRedirectSources();
 const linkedCategories = categories.filter((category) =>
   !redirectedCategoryPaths.has(`/marken/${brandSlug}/${makeSlug(category)}/`)
 );

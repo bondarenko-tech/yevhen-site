@@ -42,7 +42,6 @@
 /marken/bougerv /marken/peirhw/ 301
 /marken/as---schwabe/ /marken/as-schwabe/ 301
 /marken/yeooiycw/ /marken/yale/ 301
-/marken/hulker/ /marken/hilook/ 301
 /marken/konighaus/klima/ /marken/koenighaus/klima/ 301
 /marken/bosch-thermotechnik/klima/ /marken/bosch/klima/ 301
 /marken/bosch-smart-home/klima/ /marken/bosch/klima/ 301
@@ -307,3 +306,16 @@
 /marken/karcher/sonstiges/ /marken/kaercher/sonstiges/ 301
 /marken/wattwachter/ /marken/wattwaechter/ 301
 /marken/wattwachter/strom/ /marken/wattwaechter/strom/ 301
+
+# ===== MARKEN: Pilot Zusammenlegung (08.12.2026) =====
+/marken/ade/klima/ /marken/ade/ 301
+/marken/auvon/beleuchtung/ /marken/auvon/ 301
+/marken/benfei/netzwerk/ /marken/benfei/ 301
+/marken/boifun/sicherheit/ /marken/boifun/ 301
+/marken/doqaus/klima/ /marken/doqaus/ 301
+/marken/gritin/beleuchtung/ /marken/gritin/ 301
+/marken/iometer/strom/ /marken/iometer/ 301
+/marken/mecheer/strom/ /marken/mecheer/ 301
+/marken/noco/sonstiges/ /marken/noco/ 301
+/marken/tesa/klima/ /marken/tesa/ 301
+/marken/hulker/strom/ /marken/hulker/ 301

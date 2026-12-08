@@ -4,9 +4,11 @@ export const prerender = true;
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { slugify as makeSlug } from "../../../lib/slugify";
+import { getRedirectSources } from "../../../lib/redirects";
 
 export async function getStaticPaths() {
   const produkte = await getCollection("produkte");
+  const redirectSources = await getRedirectSources();
   const paths = [];
   const seen = new Set<string>();
 
@@ -23,6 +25,7 @@ export async function getStaticPaths() {
     const categorySlug = makeSlug(categoryName);
 
     if (!brandSlug || !categorySlug) continue;
+    if (redirectSources.has(`/marken/${brandSlug}/${categorySlug}/`)) continue;
 
     const key = `${brandSlug}|${categorySlug}`;
     if (seen.has(key)) continue;
