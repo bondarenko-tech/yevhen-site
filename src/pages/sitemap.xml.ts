@@ -86,7 +86,8 @@ function getSlug(entry: any) {
 }
 
 function getEntryPath(entry: any, fallbackBase: string) {
-  // Die Astro-Routen nutzen den Dateislug, nicht das optionale Frontmatter-Feld link.
+  // Ratgeber verwendet die ID ohne Dateiendung. Vergleiche und Verstehen
+  // verwenden dagegen entry.slug entsprechend ihren Astro-Routen.
   return normalizePath(`${fallbackBase}/${getSlug(entry)}/`);
 }
 
@@ -316,7 +317,7 @@ export const GET: APIRoute = async () => {
     if (!hasEnoughContent(entry)) continue;
 
     push(
-      getEntryPath(entry, "/verstehen"),
+      `/verstehen/${entry.slug}/`,
       getEntryDate(entry),
       "0.7"
     );
@@ -330,7 +331,7 @@ export const GET: APIRoute = async () => {
     if (!hasEnoughContent(entry)) continue;
 
     push(
-      getEntryPath(entry, "/vergleiche"),
+      `/vergleiche/${entry.slug}/`,
       getEntryDate(entry),
       "0.8"
     );
