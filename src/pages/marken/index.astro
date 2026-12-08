@@ -3,6 +3,7 @@ export const prerender = true;
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
+import { slugify as slugifyBrand } from "../../lib/slugify";
 
 const SITE =
   Astro.site?.toString().replace(/\/$/, "") ??
@@ -20,20 +21,6 @@ const breadcrumb = [
   { name: "Startseite", url: `${SITE}/` },
   { name: "Marken", url: canonical },
 ];
-
-function slugifyBrand(value: string) {
-  return String(value)
-    .toLowerCase()
-    .trim()
-    .replace(/&/g, "und")
-    .replace(/\+/g, "plus")
-    .replace(/ä/g, "ae")
-    .replace(/ö/g, "oe")
-    .replace(/ü/g, "ue")
-    .replace(/ß/g, "ss")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
 
 const brandMap = new Map();
 

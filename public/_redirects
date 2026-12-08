@@ -301,3 +301,9 @@
 # ===== GSC Umleitungsfehler: exakte alte URLs ohne Slash (01.11.2026) =====
 /empfehlungen/beleuchtung/tapo-l530e-wlan-gluhbirne /empfehlungen/beleuchtung/tapo-l530e-wlan-gluhbirne/ 301
 /empfehlungen/ezviz-4k-h3k-poe-kit /empfehlungen/sicherheit/ezviz-4k-h3k-poe-kit/ 301
+
+# ===== MARKEN: einheitliche Slugs (08.12.2026) =====
+/marken/karcher/ /marken/kaercher/ 301
+/marken/karcher/sonstiges/ /marken/kaercher/sonstiges/ 301
+/marken/wattwachter/ /marken/wattwaechter/ 301
+/marken/wattwachter/strom/ /marken/wattwaechter/strom/ 301

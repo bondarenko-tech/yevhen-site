@@ -1,8 +1,13 @@
-export function slugify(input: string) {
-  return input
+export function slugify(value: string) {
+  return String(value)
     .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .replace(/&/g, "und")
+    .replace(/\+/g, "plus")
+    .replace(/ä/g, "ae")
+    .replace(/ö/g, "oe")
+    .replace(/ü/g, "ue")
+    .replace(/ß/g, "ss")
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)+/g, "");
+    .replace(/^-+|-+$/g, "");
 }

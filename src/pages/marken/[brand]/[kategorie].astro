@@ -3,25 +3,9 @@ export const prerender = true;
 
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-
-const makeSlug = (value: string) =>
-  String(value)
-    .toLowerCase()
-    .trim()
-    .replace(/&/g, "und")
-    .replace(/\+/g, "plus")
-    .replace(/ä/g, "ae")
-    .replace(/ö/g, "oe")
-    .replace(/ü/g, "ue")
-    .replace(/ß/g, "ss")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+import { slugify as makeSlug } from "../../../lib/slugify";
 
 export async function getStaticPaths() {
-  const { slugify } = await import("../../../lib/slugify");
-
-  const makeSlug = (value: string) => slugify(value);
-
   const produkte = await getCollection("produkte");
   const paths = [];
   const seen = new Set<string>();

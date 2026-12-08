@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
+import { slugify as slugifyBrand } from "../lib/slugify";
 
 export const prerender = true;
 
@@ -85,20 +86,6 @@ function getSlug(entry: any) {
 function getEntryPath(entry: any, fallbackBase: string) {
   // Die Astro-Routen nutzen den Dateislug, nicht das optionale Frontmatter-Feld link.
   return normalizePath(`${fallbackBase}/${getSlug(entry)}/`);
-}
-
-function slugifyBrand(value: string) {
-  return String(value)
-    .toLowerCase()
-    .trim()
-    .replace(/&/g, "und")
-    .replace(/\+/g, "plus")
-    .replace(/ä/g, "ae")
-    .replace(/ö/g, "oe")
-    .replace(/ü/g, "ue")
-    .replace(/ß/g, "ss")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
 }
 
 export const GET: APIRoute = async () => {

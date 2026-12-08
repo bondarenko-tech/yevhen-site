@@ -3,23 +3,10 @@ export const prerender = true;
 
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
+import { slugify as makeSlug } from "../../../lib/slugify";
 
 export async function getStaticPaths() {
   const produkte = await getCollection("produkte");
-
-  const makeSlug = (value: string) => {
-    return String(value)
-      .toLowerCase()
-      .trim()
-      .replace(/&/g, "und")
-      .replace(/\+/g, "plus")
-      .replace(/ä/g, "ae")
-      .replace(/ö/g, "oe")
-      .replace(/ü/g, "ue")
-      .replace(/ß/g, "ss")
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "");
-  };
 
   const brandMap = new Map<string, string>();
 
@@ -51,20 +38,6 @@ export async function getStaticPaths() {
 const SITE =
   Astro.site?.toString().replace(/\/$/, "") ??
   "https://yevhenbondarenko.com";
-
-const makeSlug = (value: string) => {
-  return String(value)
-    .toLowerCase()
-    .trim()
-    .replace(/&/g, "und")
-    .replace(/\+/g, "plus")
-    .replace(/ä/g, "ae")
-    .replace(/ö/g, "oe")
-    .replace(/ü/g, "ue")
-    .replace(/ß/g, "ss")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-};
 
 const brandName = String(Astro.props.brandName ?? "").trim();
 const brandSlug = String(Astro.params.brand ?? "").trim();
