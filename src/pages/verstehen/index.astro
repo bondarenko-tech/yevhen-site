@@ -11,7 +11,8 @@ const canonical = `${SITE}/verstehen/`;
 const title = "Technik verstehen – Wissen ohne Fachchinesisch";
 const description = "Klare Erklärungen zu WLAN, Smart Home, Sicherheit und Strom. Technik endlich verständlich erklärt.";
 
-const entries = await getCollection("verstehen");
+// The former article redirects to the comparison; do not list it as a separate page.
+const entries = await getCollection("verstehen", (entry) => entry.slug !== "powerline-vs-mesh");
 const sorted = [...entries].sort((a, b) => (a.data.title ?? "").localeCompare(b.data.title ?? ""));
 
 const breadcrumb = [

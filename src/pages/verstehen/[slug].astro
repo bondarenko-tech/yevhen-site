@@ -52,7 +52,7 @@ const current = entry.data;
 
 const produkte = await getCollection("produkte");
 const allVergleiche = await getCollection("vergleiche");
-const allVerstehen = await getCollection("verstehen");
+const allVerstehen = await getCollection("verstehen", (entry) => entry.slug !== "powerline-vs-mesh");
 
 /* ───────── Related products ───────── */
 
