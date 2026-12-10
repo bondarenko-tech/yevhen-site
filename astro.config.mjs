@@ -4,6 +4,7 @@ import mdx from "@astrojs/mdx";
 import checkBuiltImages from "./src/integrations/check-built-images.mjs";
 import checkBuiltHeadings from "./src/integrations/check-built-headings.mjs";
 import checkBuiltMain from "./src/integrations/check-built-main.mjs";
+import checkBuiltTechnicalFacts from "./src/integrations/check-built-technical-facts.mjs";
 import normalizeEditorialHeadings from "./src/integrations/normalize-editorial-headings.mjs";
 
 export default defineConfig({
@@ -16,6 +17,7 @@ export default defineConfig({
     checkBuiltImages(),
     checkBuiltHeadings(),
     checkBuiltMain(),
+    checkBuiltTechnicalFacts(),
   ],
 
   build: {

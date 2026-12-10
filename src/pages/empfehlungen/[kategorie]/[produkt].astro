@@ -9,6 +9,7 @@ import EditorialDates from "@components/EditorialDates.astro";
 import { resolveEditorialDates } from "@lib/utils/editorialDates";
 import { resolveDisplayImage } from "@lib/images/editorial-images";
 import { normalizeProduct } from "@lib/product-engine";
+import { splitTechnicalFacts } from "@lib/product-engine/technical-facts.mjs";
 import { Image } from "astro:assets";
 import YouTubeLite from "@components/YouTubeLite.astro";
 
@@ -31,6 +32,7 @@ if (!entry) throw new Error("Produkt-Datei nicht gefunden");
 
 const { Content } = await entry.render();
 const n = normalizeProduct(entry);
+const { summary, details } = splitTechnicalFacts(n.kurzfakten ?? []);
 const stringImage = typeof n.image === "string" && n.image ? await resolveDisplayImage(n.image, entry.id) : undefined;
 const hasAssetImage = !!n.image && typeof n.image !== "string";
 
@@ -152,11 +154,11 @@ const breadcrumb = [
                 </div>
               )}
             </div>
-            <aside class="rounded-2xl border border-neutral-200 bg-neutral-50 p-5">
+            <aside class="rounded-2xl border border-neutral-200 bg-neutral-50 p-5" data-technical-summary={summary.length > 0 ? "" : undefined}>
               <h2 class="mb-4 text-base font-semibold text-neutral-950">Auf einen Blick</h2>
-              {n.kurzfakten && n.kurzfakten.length > 0 ? (
+              {summary.length > 0 ? (
                 <div class="space-y-3">
-                  {n.kurzfakten.slice(0, 5).map((k) => (
+                  {summary.map((k) => (
                     <div class="border-b border-neutral-200 pb-3 last:border-0 last:pb-0">
                       <div class="text-xs text-neutral-500">{k.label}</div>
                       <div class="mt-1 text-sm font-medium text-neutral-900">{k.value}</div>
@@ -173,11 +175,11 @@ const breadcrumb = [
         </section>
 
         <!-- TECHNISCHE DATEN -->
-        {n.kurzfakten && n.kurzfakten.length > 0 && (
-          <section class="mb-8">
+        {details.length > 0 && (
+          <section class="mb-8" data-technical-details>
             <h2 class="mb-4 text-lg font-semibold text-neutral-950">Technische Daten</h2>
             <div class="overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm">
-              {n.kurzfakten.map((k) => (
+              {details.map((k) => (
                 <div class="flex justify-between gap-4 border-b border-neutral-200 px-4 py-3 text-sm last:border-b-0">
                   <span class="text-neutral-500">{k.label}</span>
                   <span class="text-right font-medium text-neutral-900">{k.value}</span>
