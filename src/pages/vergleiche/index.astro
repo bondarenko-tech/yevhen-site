@@ -62,7 +62,7 @@ const vergleiche = (await getCollection("vergleiche")).sort((a, b) => {
                 {image ? (
                   <img
                     src={image.src}
-                    alt={v.data.title}
+                    alt="" data-image-role="decorative"
                     class="max-h-full w-full object-contain transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                     width={image.width}

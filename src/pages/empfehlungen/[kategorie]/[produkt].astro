@@ -7,7 +7,7 @@ import { recommendationItemList } from "@lib/domain/recommendations";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import EditorialDates from "@components/EditorialDates.astro";
 import { resolveEditorialDates } from "@lib/utils/editorialDates";
-import { resolveDisplayImage } from "@lib/images/editorial-images";
+import { resolveDisplayImage, resolveEditorialAlt } from "@lib/images/editorial-images";
 import { normalizeProduct } from "@lib/product-engine";
 import { splitTechnicalFacts } from "@lib/product-engine/technical-facts.mjs";
 import { Image } from "astro:assets";
@@ -32,6 +32,7 @@ if (!entry) throw new Error("Produkt-Datei nicht gefunden");
 
 const { Content } = await entry.render();
 const n = normalizeProduct(entry);
+const coverAlt = await resolveEditorialAlt("produkte", entry.id, entry.data, n.title);
 const { summary, details } = splitTechnicalFacts(n.kurzfakten ?? []);
 const stringImage = typeof n.image === "string" && n.image ? await resolveDisplayImage(n.image, entry.id) : undefined;
 const hasAssetImage = !!n.image && typeof n.image !== "string";
@@ -111,7 +112,8 @@ const breadcrumb = [
               {stringImage ? (
                 <img
                   src={stringImage.src}
-                  alt={n.title}
+                  alt={coverAlt?.alt ?? ""}
+                  data-image-role={coverAlt?.role}
                   class="h-auto w-full rounded-2xl border border-neutral-200 object-contain"
                   loading="eager"
                   fetchpriority="high"
@@ -121,7 +123,8 @@ const breadcrumb = [
               ) : hasAssetImage ? (
                 <Image
                   src={n.image as Exclude<typeof n.image, string | null>}
-                  alt={n.title}
+                  alt={coverAlt?.alt ?? ""}
+                  data-image-role={coverAlt?.role}
                   widths={[480, 768, 1024, 1280]}
                   sizes="(max-width: 768px) 100vw, (max-width: 1120px) 60vw, 720px"
                   format="webp"
@@ -222,7 +225,8 @@ const breadcrumb = [
                     {relatedImage ? (
                       <img
                         src={relatedImage.src}
-                        alt={p.title}
+                        alt=""
+                        data-image-role="decorative"
                         class="mb-3 h-auto w-full rounded-xl object-cover"
                         loading="lazy"
                         width={relatedImage.width}
@@ -231,7 +235,8 @@ const breadcrumb = [
                     ) : relatedHasAssetImage ? (
                       <Image
                         src={p.image as Exclude<typeof p.image, string | null>}
-                        alt={p.title}
+                        alt=""
+                        data-image-role="decorative"
                         widths={[320, 480, 640]}
                         sizes="(max-width: 768px) 100vw, 320px"
                         format="webp"

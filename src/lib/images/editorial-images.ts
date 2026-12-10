@@ -4,6 +4,8 @@ import { resolve } from "node:path";
 import type { ImageMetadata } from "astro";
 import { createImageFileChecker, localImagePath, sharp } from "./image-files.mjs";
 import legacyCoverSizes from "./legacy-cover-sizes.json";
+import legacyCoverAlt from "./legacy-cover-alt.json";
+import { chooseImageAlt } from "./image-alt.mjs";
 
 export type EditorialImage = string | ImageMetadata;
 export type DisplayImage = { src: string; width: number; height: number };
@@ -68,6 +70,30 @@ async function resolveSource(image: EditorialImage, context: string) {
 export async function resolveDisplayImage(image: EditorialImage, context: string): Promise<DisplayImage> {
   const { width, height } = await resolveSource(image, context);
   return { src: typeof image === "string" ? image : image.src, width, height };
+}
+
+export async function resolveEditorialAlt(
+  collection: string,
+  id: string,
+  data: { image?: EditorialImage; imageAlt?: string; imageDecorative?: true },
+  previousTitle?: string,
+) {
+  const key = `${collection}/${id}`;
+  const legacy = (legacyCoverAlt as Record<string, [string, string]>)[key];
+  const image = data.image;
+  const hash = image && data.imageAlt === undefined && !data.imageDecorative &&
+    typeof image === "string" && legacy?.[0] === image
+    ? (await resolveSource(image, key)).hash
+    : undefined;
+  return chooseImageAlt({
+    id: key,
+    image: typeof image === "string" ? image : image?.src,
+    hash,
+    legacy,
+    alt: data.imageAlt,
+    decorative: data.imageDecorative,
+    previousTitle,
+  });
 }
 
 export async function resolveSocialPreview(image: EditorialImage, context: string): Promise<SocialPreview> {

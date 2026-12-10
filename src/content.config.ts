@@ -31,6 +31,8 @@ const baseContentFields = {
   typ: z.string().optional(),
   image: z.any().optional(),
   imageAi: z.boolean().optional(),
+  imageAlt: z.string().trim().min(1).optional(),
+  imageDecorative: z.literal(true).optional(),
   datum: z.string().optional(),
   datePublished: z.string().optional(),
   dateModified: z.string().optional(),

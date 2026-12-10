@@ -1,4 +1,5 @@
 ---
+import { resolveEditorialAlt } from "../../lib/images/editorial-images";
 export const prerender = true;
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -19,6 +20,7 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+await resolveEditorialAlt("ratgeber", post.id, post.data);
 
 const SITE =
   Astro.site?.toString().replace(/\/$/, "") ??

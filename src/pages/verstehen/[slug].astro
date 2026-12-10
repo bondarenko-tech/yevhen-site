@@ -1,4 +1,5 @@
 ---
+import { resolveEditorialAlt } from "../../lib/images/editorial-images";
 export const prerender = true;
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -48,6 +49,7 @@ if (!entry) {
 
 const { Content } = await entry.render();
 const current = entry.data;
+await resolveEditorialAlt("verstehen", entry.id, current);
 
 /* ───────── Content collections ───────── */
 

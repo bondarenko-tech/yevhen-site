@@ -1,4 +1,5 @@
 ---
+import { resolveEditorialAlt } from "../../lib/images/editorial-images";
 export const prerender = true;
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -38,6 +39,7 @@ if (!entry) {
 
 const { Content } = await entry.render();
 const current = entry.data;
+await resolveEditorialAlt("vergleiche", entry.id, current);
 
 const cat = kategorien.find((k) => k.id === current.kategorie);
 const catName = cat?.name ?? current.kategorie;

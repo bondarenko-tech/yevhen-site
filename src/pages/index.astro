@@ -201,14 +201,14 @@ const description =
       {typeof v.data.image === "string" ? (
         <img
           src={v.data.image}
-          alt={v.data.title}
+          alt="" data-image-role="decorative"
           class="object-cover h-full w-full transition group-hover:scale-[1.02]"
           loading="lazy"
         />
       ) : (
         <Image
           src={v.data.image}
-          alt={v.data.title}
+          alt="" data-image-role="decorative"
           class="object-cover h-full w-full transition group-hover:scale-[1.02]"
         />
       )}
