@@ -2,12 +2,19 @@ import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
 import mdx from "@astrojs/mdx";
 import checkBuiltImages from "./src/integrations/check-built-images.mjs";
+import checkBuiltHeadings from "./src/integrations/check-built-headings.mjs";
+import normalizeEditorialHeadings from "./src/integrations/normalize-editorial-headings.mjs";
 
 export default defineConfig({
   site: "https://yevhenbondarenko.com",
   trailingSlash: "always",
 
-  integrations: [tailwind(), mdx(), checkBuiltImages()],
+  integrations: [
+    tailwind(),
+    mdx({ rehypePlugins: [normalizeEditorialHeadings] }),
+    checkBuiltImages(),
+    checkBuiltHeadings(),
+  ],
 
   build: {
     format: "directory"
