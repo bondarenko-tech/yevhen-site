@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { getEditorialLastmod } from "../lib/utils/editorialDates";
 import { getRedirectSources } from "../lib/redirects";
 import { getCollection } from "astro:content";
 import { slugify as slugifyBrand } from "../lib/slugify";
@@ -22,16 +23,6 @@ function normalizePath(path: string) {
 
 function fullUrl(path: string) {
   return `${SITE}${normalizePath(path)}`;
-}
-
-function safeDate(input?: string | Date) {
-  if (!input) return undefined;
-
-  const d = new Date(input);
-
-  if (Number.isNaN(d.getTime())) return undefined;
-
-  return d.toISOString().split("T")[0];
 }
 
 function escapeXml(value: string) {
@@ -63,12 +54,8 @@ function hasEnoughContent(entry: any) {
 
 }
 
-function getEntryDate(entry: any) {
-  return safeDate(
-    entry.data?.dateModified ??
-      entry.data?.datum ??
-      entry.data?.datePublished
-  );
+function getEntryDate(entry: { data: Parameters<typeof getEditorialLastmod>[0] }) {
+  return getEditorialLastmod(entry.data);
 }
 
 function newerDate(a?: string, b?: string) {

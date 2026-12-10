@@ -45,6 +45,7 @@ export function formatDate(d: string | undefined): string {
       day: "numeric",
       month: "long",
       year: "numeric",
+      timeZone: "UTC",
     });
   } catch {
     return "";

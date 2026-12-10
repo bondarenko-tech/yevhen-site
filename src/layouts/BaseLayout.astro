@@ -8,6 +8,7 @@ import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import type { CollectionEntry } from "astro:content";
+import type { ResolvedEditorialDates } from "../lib/utils/editorialDates";
 
 interface LayoutProps {
   title?: string;
@@ -18,7 +19,7 @@ interface LayoutProps {
   breadcrumb?: { name: string; url: string }[];
   jsonLd?: Record<string, any>[];
   produkt?: CollectionEntry<"produkte">;
-  updated?: string;
+  editorialDates?: ResolvedEditorialDates;
 }
 
 const BASE_URL = "https://yevhenbondarenko.com";
@@ -32,7 +33,7 @@ let {
   breadcrumb = [],
   jsonLd = [],
   produkt,
-  updated,
+  editorialDates,
 } = Astro.props as LayoutProps;
 
 const clean = (s: string) => s.trim().replace(/\s+/g, " ");
@@ -84,13 +85,6 @@ const computedDescription = safeMetaDescription(description);
 
 const computedImage = ogImage ?? `${BASE_URL}/og/site.webp`;
 
-const dateModified =
-  updated ??
-  (produkt?.data as any)?.dateModified ??
-  produkt?.data.datum ??
-  (produkt?.data as any)?.datePublished ??
-  undefined;
-
 const graph: Record<string, any>[] = [
   {
     "@type": "Organization",
@@ -118,7 +112,8 @@ const graph: Record<string, any>[] = [
     isPartOf: {
       "@id": `${BASE_URL}/#website`,
     },
-    ...(dateModified ? { dateModified } : {}),
+    datePublished: editorialDates?.datePublished,
+    dateModified: editorialDates?.dateModified,
   },
 ];
 

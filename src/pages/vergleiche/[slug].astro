@@ -3,7 +3,7 @@ export const prerender = true;
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import InfoPage from "../../components/InfoPage.astro";
-import { getGitDates } from "../../lib/utils/gitDates";
+import { resolveEditorialDates } from "../../lib/utils/editorialDates";
 import { buildArticleSchema } from "../../lib/seo/article";
 import { kategorien } from "../../data/kategorien";
 import { getRelatedVergleiche } from "@/lib/domain/vergleiche";
@@ -42,10 +42,7 @@ const catName = cat?.name ?? current.kategorie;
 
 const related = getRelatedVergleiche(all, entry);
 
-const sourcePath =
-  entry.filePath ?? `src/content/vergleiche/${entry.slug}.mdx`;
-
-const { datePublished, dateModified } = getGitDates(sourcePath);
+const editorialDates = resolveEditorialDates(current);
 
 const canonical = `${SITE}/vergleiche/${slug}/`;
 const title = current.title;
@@ -68,8 +65,7 @@ const articleJsonLd = buildArticleSchema({
   title,
   description,
   canonical,
-  datePublished,
-  dateModified,
+  ...editorialDates,
 });
 
 const faq = (current as any).faq;
@@ -112,7 +108,7 @@ const relatedItemListJsonLd =
   canonical={canonical}
   robots="index, follow"
   ogImage={ogImage}
-  updated={dateModified}
+  editorialDates={editorialDates}
   breadcrumb={breadcrumb}
   jsonLd={[
     articleJsonLd,
@@ -124,8 +120,7 @@ const relatedItemListJsonLd =
     title={title}
     description={description}
     h1={title}
-    datePublished={datePublished}
-    dateModified={dateModified}
+    editorialDates={editorialDates}
   >
     <div class="prose prose-neutral max-w-none">
       <Content />

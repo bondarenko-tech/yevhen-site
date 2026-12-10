@@ -1,0 +1,17 @@
+---
+import { formatDate } from "../lib/utils/date";
+import type { ResolvedEditorialDates } from "../lib/utils/editorialDates";
+
+type Props = ResolvedEditorialDates;
+
+const { datePublished, dateModified } = Astro.props;
+---
+
+{datePublished && (
+  <div class="my-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-neutral-600">
+    <span>Veröffentlicht: <time datetime={datePublished}>{formatDate(datePublished)}</time></span>
+    {dateModified && dateModified > datePublished && (
+      <span>Aktualisiert: <time datetime={dateModified}>{formatDate(dateModified)}</time></span>
+    )}
+  </div>
+)}

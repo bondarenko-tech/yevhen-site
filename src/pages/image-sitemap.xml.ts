@@ -1,18 +1,10 @@
 import type { APIRoute } from "astro";
+import { getEditorialLastmod } from "../lib/utils/editorialDates";
 import { getCollection } from "astro:content";
 
 export const prerender = true;
 
 const SITE = "https://yevhenbondarenko.com";
-
-function safeDate(input?: string | Date) {
-  if (!input) return undefined;
-
-  const d = new Date(input);
-  if (Number.isNaN(d.getTime())) return undefined;
-
-  return d.toISOString().split("T")[0];
-}
 
 function escapeXml(value: string) {
   return value
@@ -59,7 +51,7 @@ export const GET: APIRoute = async () => {
     push(
       `/empfehlungen/${p.data.kategorie}/${p.slug}/`,
       typeof p.data.image === "string" ? p.data.image : undefined,
-      safeDate((p.data as any).dateModified ?? p.data.datum)
+      getEditorialLastmod(p.data)
     );
   }
 
@@ -70,7 +62,7 @@ export const GET: APIRoute = async () => {
     push(
       `/vergleiche/${v.slug}/`,
       typeof v.data.image === "string" ? v.data.image : undefined,
-      safeDate((v.data as any).dateModified ?? v.data.datum)
+      getEditorialLastmod(v.data)
     );
   }
 

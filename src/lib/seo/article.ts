@@ -2,7 +2,7 @@ type ArticleSchemaParams = {
   title: string;
   description: string;
   canonical: string;
-  datePublished: string;
+  datePublished?: string;
   dateModified?: string;
   authorName?: string;
   organizationName?: string;
@@ -33,7 +33,7 @@ export function buildArticleSchema({
     },
     inLanguage: "de-DE",
     datePublished,
-    dateModified: dateModified ?? datePublished,
+    dateModified,
     author: {
       "@type": "Person",
       name: authorName,

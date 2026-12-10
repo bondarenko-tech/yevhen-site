@@ -2,6 +2,8 @@
 export const prerender = true;
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import EditorialDates from "../../components/EditorialDates.astro";
+import { resolveEditorialDates } from "../../lib/utils/editorialDates";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
@@ -27,6 +29,7 @@ const description =
   post.data.description ??
   "Technik einfach erklärt: verständlicher Ratgeber mit praktischer Einordnung.";
 
+const editorialDates = resolveEditorialDates(post.data);
 const canonical = `${SITE}/ratgeber/${post.id.replace(/\.mdx?$/, "")}/`;
 ---
 
@@ -34,6 +37,7 @@ const canonical = `${SITE}/ratgeber/${post.id.replace(/\.mdx?$/, "")}/`;
   title={title}
   description={description}
   canonical={canonical}
+  editorialDates={editorialDates}
   robots="index, follow"
 >
   <main class="mx-auto max-w-3xl px-4 py-10 md:py-14">
@@ -54,6 +58,7 @@ const canonical = `${SITE}/ratgeber/${post.id.replace(/\.mdx?$/, "")}/`;
           {title}
         </h1>
 
+        <EditorialDates {...editorialDates} />
         <p class="text-base leading-relaxed text-neutral-700 md:text-lg">
           {description}
         </p>

@@ -6,7 +6,7 @@ import InfoPage from "../../components/InfoPage.astro";
 import { getRelatedVergleicheForVerstehen } from "@/lib/domain/verstehen";
 import { getRelatedProdukteForVerstehen } from "@/lib/domain/verstehen";
 import { kategorien } from "../../data/kategorien";
-import { getGitDates } from "../../lib/utils/gitDates";
+import { resolveEditorialDates } from "../../lib/utils/editorialDates";
 import { getCollection, getEntry } from "astro:content";
 
 /* ───────── SITE ───────── */
@@ -174,16 +174,14 @@ const itemListJsonLd =
 
 /* ───────── Dates ───────── */
 
-const { datePublished, dateModified } = getGitDates(
-  new URL(import.meta.url).pathname
-
-);
+const editorialDates = resolveEditorialDates(current);
 ---
 
 <BaseLayout
   title={current.title}
   description={current.description}
   canonical={canonical}
+  editorialDates={editorialDates}
   breadcrumb={breadcrumb}
   jsonLd={[
     ...(faqJsonLd ? [faqJsonLd] : []),
@@ -194,8 +192,7 @@ const { datePublished, dateModified } = getGitDates(
     title={current.title}
     description={current.description}
     h1={current.title}
-    datePublished={datePublished}
-    dateModified={dateModified}
+    editorialDates={editorialDates}
   >
     
     <div class="mb-8 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-neutral-400">

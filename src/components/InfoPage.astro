@@ -1,32 +1,19 @@
 ---
+import EditorialDates from "./EditorialDates.astro";
+import type { ResolvedEditorialDates } from "../lib/utils/editorialDates";
+
 type Props = {
   title: string;
   description: string;
   h1: string;
-  datePublished: string;
-  dateModified?: string;
+  editorialDates: ResolvedEditorialDates;
 };
 
 const {
   description,
   h1,
-  datePublished,
-  dateModified,
+  editorialDates,
 } = Astro.props as Props;
-
-const formatDate = (d?: string) => {
-  if (!d) return "";
-  const date = new Date(d);
-  if (Number.isNaN(date.getTime())) return "";
-
-  return date.toLocaleDateString("de-DE", {
-    year: "numeric",
-    month: "long",
-    day: "2-digit",
-  });
-};
-
-const showUpdated = !!dateModified && dateModified !== datePublished;
 ---
 
 <div class="mx-auto max-w-4xl px-4 py-12 text-neutral-900 md:py-20">
@@ -35,26 +22,7 @@ const showUpdated = !!dateModified && dateModified !== datePublished;
       {h1}
     </h1>
 
-    <div class="flex flex-wrap items-center gap-4 text-[13px] font-bold uppercase tracking-widest text-neutral-400">
-      {datePublished && (
-        <div class="flex items-center gap-2">
-          <span class="text-blue-600">📅</span>
-          <time datetime={datePublished}>{formatDate(datePublished)}</time>
-        </div>
-      )}
-
-      {showUpdated && (
-        <div class="flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-[11px] text-blue-700">
-          <span class="relative flex h-2 w-2">
-            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-75"></span>
-            <span class="relative inline-flex h-2 w-2 rounded-full bg-blue-600"></span>
-          </span>
-          <span>
-            Aktualisiert: <time datetime={dateModified}>{formatDate(dateModified)}</time>
-          </span>
-        </div>
-      )}
-    </div>
+    <EditorialDates {...editorialDates} />
 
     {description && (
       <p class="mt-8 border-l-4 border-blue-600 pl-6 text-lg font-medium leading-relaxed text-neutral-600 md:text-xl">
