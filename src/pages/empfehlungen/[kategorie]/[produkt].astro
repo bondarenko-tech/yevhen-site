@@ -4,6 +4,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import EditorialDates from "@components/EditorialDates.astro";
 import { resolveEditorialDates } from "@lib/utils/editorialDates";
+import { resolveDisplayImage } from "@lib/images/editorial-images";
 import { normalizeProduct } from "@lib/product-engine";
 import { Image } from "astro:assets";
 import YouTubeLite from "@components/YouTubeLite.astro";
@@ -27,7 +28,7 @@ if (!entry) throw new Error("Produkt-Datei nicht gefunden");
 
 const { Content } = await entry.render();
 const n = normalizeProduct(entry);
-const hasStringImage = typeof n.image === "string" && n.image.length > 0;
+const stringImage = typeof n.image === "string" && n.image ? await resolveDisplayImage(n.image, entry.id) : undefined;
 const hasAssetImage = !!n.image && typeof n.image !== "string";
 
 const categoryLabelMap = {
@@ -86,6 +87,7 @@ const breadcrumb = [
   title={title}
   description={description}
   canonical={canonical}
+  coverImage={entry.data.image}
   editorialDates={editorialDates}
   breadcrumb={breadcrumb}
   produkt={entry}
@@ -127,15 +129,15 @@ const breadcrumb = [
         <section class="mb-8 rounded-3xl border border-neutral-200 bg-white p-4 shadow-sm md:p-6">
           <div class="grid gap-6 md:grid-cols-[minmax(0,1fr)_300px] md:items-start">
             <div>
-              {hasStringImage ? (
+              {stringImage ? (
                 <img
-                  src={n.image as string}
+                  src={stringImage.src}
                   alt={n.title}
                   class="h-auto w-full rounded-2xl border border-neutral-200 object-contain"
                   loading="eager"
                   fetchpriority="high"
-                  width="1200"
-                  height="900"
+                  width={stringImage.width}
+                  height={stringImage.height}
                 />
               ) : hasAssetImage ? (
                 <Image
@@ -143,8 +145,6 @@ const breadcrumb = [
                   alt={n.title}
                   widths={[480, 768, 1024, 1280]}
                   sizes="(max-width: 768px) 100vw, (max-width: 1120px) 60vw, 720px"
-                  width={1200}
-                  height={900}
                   format="webp"
                   quality={82}
                   loading="eager"
@@ -157,7 +157,7 @@ const breadcrumb = [
                 </div>
               )}
               {entry.data.imageAi === true &&
-  (hasStringImage || hasAssetImage) && (
+  (stringImage || hasAssetImage) && (
     <p class="mt-2 text-center text-xs leading-relaxed text-neutral-600">
       KI-generierte Produktillustration zur Veranschaulichung.
     </p>
@@ -247,23 +247,23 @@ const breadcrumb = [
               </a>
             </div>
             <div class="grid gap-6 md:grid-cols-3">
-              {related.map((r) => {
+              {await Promise.all(related.map(async (r) => {
                 const p = normalizeProduct(r);
-                const relatedHasStringImage = typeof p.image === "string" && p.image.length > 0;
+                const relatedImage = typeof p.image === "string" && p.image ? await resolveDisplayImage(p.image, r.id) : undefined;
                 const relatedHasAssetImage = !!p.image && typeof p.image !== "string";
                 return (
                   <a
                     href={`/empfehlungen/${p.kategorie}/${r.slug}/`}
                     class="block rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
                   >
-                    {relatedHasStringImage ? (
+                    {relatedImage ? (
                       <img
-                        src={p.image as string}
+                        src={relatedImage.src}
                         alt={p.title}
                         class="mb-3 h-auto w-full rounded-xl object-cover"
                         loading="lazy"
-                        width="600"
-                        height="450"
+                        width={relatedImage.width}
+                        height={relatedImage.height}
                       />
                     ) : relatedHasAssetImage ? (
                       <Image
@@ -271,8 +271,6 @@ const breadcrumb = [
                         alt={p.title}
                         widths={[320, 480, 640]}
                         sizes="(max-width: 768px) 100vw, 320px"
-                        width={640}
-                        height={480}
                         format="webp"
                         quality={78}
                         loading="lazy"
@@ -286,7 +284,7 @@ const breadcrumb = [
                     <h3 class="text-sm font-semibold text-neutral-900">{p.title}</h3>
                   </a>
                 );
-              })}
+              }))}
             </div>
           </section>
         )}

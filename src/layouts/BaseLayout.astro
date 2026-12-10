@@ -8,6 +8,7 @@ import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import type { CollectionEntry } from "astro:content";
+import { fallbackImage, resolveDisplayImage, resolveSocialPreview, socialImageMetadata, type EditorialImage } from "../lib/images/editorial-images";
 import type { ResolvedEditorialDates } from "../lib/utils/editorialDates";
 
 interface LayoutProps {
@@ -16,6 +17,7 @@ interface LayoutProps {
   canonical?: string;
   robots?: string;
   ogImage?: string;
+  coverImage?: EditorialImage;
   breadcrumb?: { name: string; url: string }[];
   jsonLd?: Record<string, any>[];
   produkt?: CollectionEntry<"produkte">;
@@ -30,6 +32,7 @@ let {
   canonical,
   robots = "index, follow",
   ogImage,
+  coverImage,
   breadcrumb = [],
   jsonLd = [],
   produkt,
@@ -72,10 +75,6 @@ if (produkt) {
       produkt.data.teaser ??
       produkt.data.title
   );
-
-  if (!ogImage && typeof produkt.data.image === "string") {
-    ogImage = new URL(produkt.data.image, BASE_URL).toString();
-  }
 }
 
 const computedTitle =
@@ -83,7 +82,9 @@ const computedTitle =
 
 const computedDescription = safeMetaDescription(description);
 
-const computedImage = ogImage ?? `${BASE_URL}/og/site.webp`;
+const computedImage = coverImage !== undefined
+  ? socialImageMetadata(await resolveSocialPreview(coverImage, canonicalUrl))
+  : await resolveDisplayImage(ogImage ? new URL(ogImage, BASE_URL).pathname : fallbackImage, canonicalUrl);
 
 const graph: Record<string, any>[] = [
   {

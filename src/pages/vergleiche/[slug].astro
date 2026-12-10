@@ -50,11 +50,6 @@ const description =
   current.description ??
   `${title} verständlich erklärt mit klarer Einordnung und passenden Empfehlungen.`;
 
-const ogImage =
-  typeof current.image === "string"
-    ? new URL(current.image, SITE).toString()
-    : undefined;
-
 const breadcrumb = [
   { name: "Startseite", url: "/" },
   { name: "Vergleiche", url: "/vergleiche/" },
@@ -107,7 +102,7 @@ const relatedItemListJsonLd =
   description={description}
   canonical={canonical}
   robots="index, follow"
-  ogImage={ogImage}
+  coverImage={current.image}
   editorialDates={editorialDates}
   breadcrumb={breadcrumb}
   jsonLd={[

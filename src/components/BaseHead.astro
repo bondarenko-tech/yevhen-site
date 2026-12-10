@@ -1,11 +1,13 @@
 ---
+import type { DisplayImage } from "../lib/images/editorial-images";
+
 interface Props {
   title: string;
   description: string;
   currentUrl: string;
   canonical?: string;
   robots?: string;
-  image?: string;
+  image: DisplayImage;
 }
 
 const {
@@ -14,7 +16,7 @@ const {
   currentUrl,
   canonical,
   robots = "index, follow",
-  image = "/og/site.webp",
+  image,
 } = Astro.props as Props;
 
 const site = "https://yevhenbondarenko.com";
@@ -61,7 +63,7 @@ const finalDescription = safeDescription(description);
 const finalUrl = normalizeUrl(currentUrl);
 // Если canonical передан вручную, делаем его абсолютным, если нет — берем нормализованный текущий
 const canonicalUrl = canonical ? ensureAbsoluteUrl(canonical) : finalUrl; 
-const ogImage = ensureAbsoluteUrl(image);
+const ogImage = ensureAbsoluteUrl(image.src);
 
 const isNoindex =
   path.startsWith("/admin/") ||
@@ -98,8 +100,8 @@ const ogType = "website";
 <meta property="og:url" content={finalUrl} />
 <meta property="og:image" content={ogImage} />
 <meta property="og:image:alt" content={finalTitle} />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<meta property="og:image:width" content={String(image.width)} />
+<meta property="og:image:height" content={String(image.height)} />
 <meta property="og:locale" content="de_DE" />
 <meta property="og:locale:alternate" content="de_AT" />
 <meta property="og:locale:alternate" content="de_CH" />

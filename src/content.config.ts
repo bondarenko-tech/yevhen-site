@@ -13,7 +13,7 @@ const faqSchema = z.array(
 );
 
 const imageSchema = (image: any) =>
-  z.union([z.string(), image()]).optional();
+  z.union([z.string().startsWith("/"), image()]).optional();
 
 const kurzfaktenSchema = z
   .array(
