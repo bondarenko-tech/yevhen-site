@@ -1,6 +1,9 @@
 ---
 export const prerender = true;
 import { getCollection } from "astro:content";
+import RelatedRecommendations from "@components/RelatedRecommendations.astro";
+import { getRecommendationIndex } from "@lib/domain/recommendation-index";
+import { recommendationItemList } from "@lib/domain/recommendations";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import EditorialDates from "@components/EditorialDates.astro";
 import { resolveEditorialDates } from "@lib/utils/editorialDates";
@@ -46,36 +49,15 @@ const description = n.description?.slice(0, 155) || `${n.title} verständlich er
 const editorialDates = resolveEditorialDates(entry.data);
 const canonical = `${SITE}/empfehlungen/${kategorie}/${produkt}/`;
 
-const compareMap: Record<string, { href: string; label: string }> = {
-  saugroboter: {
-    href: "/vergleiche/saugroboter-vergleich-2026/",
-    label: "Saugroboter vergleichen",
-  },
-  ueberwachungskamera: {
-    href: "/vergleiche/ueberwachungskameras-2026/",
-    label: "Überwachungskameras vergleichen",
-  },
-  kamera: {
-    href: "/vergleiche/ueberwachungskameras-2026/",
-    label: "Überwachungskameras vergleichen",
-  },
-  heizluefter: {
-    href: "/empfehlungen/klima/",
-    label: "Weitere Klima-Produkte ansehen",
-  },
-};
-const productTyp = String(n.typ ?? "");
-const compareData = compareMap[productTyp] ?? {
-  href: `/empfehlungen/${kategorie}/`,
-  label: "Ähnliche Produkte ansehen",
-};
-const compareHref = compareData.href;
-const compareLabel = compareData.label;
 const shortDescription = n.description || n.teaser || `${n.title} im Überblick mit wichtigen Eigenschaften, Einsatzbereichen und Hinweisen vor dem Kauf.`;
 const affiliateHint = "Anzeige / Affiliate-Link: Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.";
-const related = entries
-  .filter((e) => e.slug !== entry.slug && e.data.kategorie === entry.data.kategorie)
-  .slice(0, 3);
+const recommend = await getRecommendationIndex();
+const related = recommend(entry, "produkte", 3);
+const comparisons = recommend(entry, "vergleiche", 2);
+const relatedLists = [
+  ...(related.length ? [recommendationItemList(canonical, "related-products", "Weitere Geräte zum Thema", related)] : []),
+  ...(comparisons.length ? [recommendationItemList(canonical, "related-comparisons", "Vergleiche zum Thema", comparisons)] : []),
+];
 const breadcrumb = [
   { name: "Start", url: "/" },
   { name: "Empfehlungen", url: "/empfehlungen/" },
@@ -91,6 +73,7 @@ const breadcrumb = [
   editorialDates={editorialDates}
   breadcrumb={breadcrumb}
   produkt={entry}
+  jsonLd={relatedLists}
   robots="index, follow"
 >
   <div id="top" class="mx-auto max-w-[1120px] px-4 py-8 md:py-12">
@@ -116,12 +99,6 @@ const breadcrumb = [
                 Bei Amazon ansehen →
               </a>
             )}
-            <a
-              href={compareHref}
-              class="inline-flex items-center justify-center rounded-xl border border-neutral-300 bg-white px-6 py-3 text-center font-semibold text-neutral-900 transition hover:bg-neutral-100"
-            >
-              {compareLabel}
-            </a>
           </div>
         </header>
 
@@ -211,49 +188,33 @@ const breadcrumb = [
         )}
 
         <!-- INDIVIDUELLER MDX-INHALT: div statt verschachteltem article -->
-        <div class="prose prose-zinc mb-10 max-w-none">
+        <div data-editorial-content class="prose prose-zinc mb-10 max-w-none">
           <Content />
         </div>
 
-        <!-- NÄCHSTER SCHRITT: nur interne Navigation -->
-        <section class="mb-12 rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
-          <h2 class="mb-3 text-lg font-semibold text-neutral-950">Noch unsicher?</h2>
-          <p class="mb-4 text-sm leading-relaxed text-neutral-700">
-            Vergleiche ähnliche Produkte oder sieh dir weitere Empfehlungen aus dieser Kategorie an, bevor du dich entscheidest.
+        <RelatedRecommendations id="related-comparisons" title="Vergleiche zum Thema" items={comparisons} />
+        {related.length === 0 && comparisons.length === 0 && (
+          <p class="mb-12">
+            <a class="font-semibold text-blue-800 hover:underline" href={`/empfehlungen/${kategorie}/`}>
+              Alle Empfehlungen in der Kategorie {categoryLabel} ansehen
+            </a>
           </p>
-          <div class="flex flex-wrap gap-3">
-            <a
-              href={compareHref}
-              class="inline-flex items-center justify-center rounded-xl bg-neutral-900 px-5 py-3 font-semibold text-white transition hover:bg-neutral-800"
-            >
-              {compareLabel}
-            </a>
-            <a
-              href={`/empfehlungen/${kategorie}/`}
-              class="inline-flex items-center justify-center rounded-xl border border-neutral-300 bg-white px-5 py-3 font-semibold text-neutral-900 transition hover:bg-neutral-100"
-            >
-              Weitere Empfehlungen
-            </a>
-          </div>
-        </section>
+        )}
 
-        <!-- VERWANDTE PRODUKTE -->
+
         {related.length > 0 && (
-          <section class="mb-12">
+          <section id="related-products" data-related-links class="mb-12">
             <div class="mb-4 flex items-center justify-between">
-              <h2 class="text-lg font-semibold text-neutral-950">Weitere Empfehlungen</h2>
-              <a href={`/empfehlungen/${kategorie}/`} class="text-sm font-semibold text-blue-700 hover:underline">
-                Alle anzeigen →
-              </a>
+              <h2 class="text-lg font-semibold text-neutral-950">Weitere Geräte zum Thema</h2>
             </div>
             <div class="grid gap-6 md:grid-cols-3">
-              {await Promise.all(related.map(async (r) => {
+              {await Promise.all(related.map(async ({ entry: r, href }) => {
                 const p = normalizeProduct(r);
                 const relatedImage = typeof p.image === "string" && p.image ? await resolveDisplayImage(p.image, r.id) : undefined;
                 const relatedHasAssetImage = !!p.image && typeof p.image !== "string";
                 return (
                   <a
-                    href={`/empfehlungen/${p.kategorie}/${r.slug}/`}
+                    href={href}
                     class="block rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
                   >
                     {relatedImage ? (
@@ -296,10 +257,6 @@ const breadcrumb = [
           <p class="mb-2 text-sm font-semibold text-neutral-900">Schnell zum Punkt</p>
           <ul class="space-y-2 text-sm text-neutral-700">
             <li><a href="#top" class="hover:underline">Nach oben</a></li>
-            <li><a href={compareHref} class="hover:underline">{compareLabel}</a></li>
-            <li>
-              <a href={`/empfehlungen/${kategorie}/`} class="hover:underline">Mehr aus der Kategorie</a>
-            </li>
           </ul>
         </div>
       </aside>

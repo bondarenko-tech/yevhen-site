@@ -1,0 +1,25 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  items: ReadonlyArray<{ href: string; title: string; teaser?: string }>;
+}
+
+const { id, title, items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section id={id} data-related-links class="mt-10 rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+    <h2 class="mb-4 text-xl font-bold text-neutral-950">{title}</h2>
+    <ul class="space-y-3">
+      {items.map((item) => (
+        <li>
+          <a href={item.href} class="block rounded-xl border border-neutral-200 bg-white p-4 text-blue-800 hover:border-blue-300 hover:underline">
+            <span class="font-semibold">{item.title}</span>
+            {item.teaser && <span class="mt-1 block text-sm text-neutral-600">{item.teaser}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

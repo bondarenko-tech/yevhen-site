@@ -6,7 +6,9 @@ import InfoPage from "../../components/InfoPage.astro";
 import { resolveEditorialDates } from "../../lib/utils/editorialDates";
 import { buildArticleSchema } from "../../lib/seo/article";
 import { kategorien } from "../../data/kategorien";
-import { getRelatedVergleiche } from "@/lib/domain/vergleiche";
+import RelatedRecommendations from "../../components/RelatedRecommendations.astro";
+import { getRecommendationIndex } from "../../lib/domain/recommendation-index";
+import { recommendationItemList } from "../../lib/domain/recommendations";
 import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 
@@ -40,7 +42,9 @@ const current = entry.data;
 const cat = kategorien.find((k) => k.id === current.kategorie);
 const catName = cat?.name ?? current.kategorie;
 
-const related = getRelatedVergleiche(all, entry);
+const recommend = await getRecommendationIndex();
+const related = recommend(entry, "vergleiche", 4);
+const products = recommend(entry, "produkte", 3);
 
 const editorialDates = resolveEditorialDates(current);
 
@@ -81,20 +85,10 @@ const faqJsonLd =
       }
     : null;
 
-const relatedItemListJsonLd =
-  related.length > 0
-    ? {
-        "@type": "ItemList",
-        "@id": `${canonical}#related`,
-        name: `Weitere passende Vergleiche im Bereich ${catName}`,
-        itemListElement: related.map((v, i) => ({
-          "@type": "ListItem",
-          position: i + 1,
-          url: `${SITE}/vergleiche/${v.slug}/`,
-          name: v.data.title,
-        })),
-      }
-    : null;
+const relatedLists = [
+  ...(related.length ? [recommendationItemList(canonical, "related-comparisons", "Vergleiche zum Thema", related)] : []),
+  ...(products.length ? [recommendationItemList(canonical, "related-products", "Geräte zum Thema", products)] : []),
+];
 ---
 
 <BaseLayout
@@ -108,7 +102,7 @@ const relatedItemListJsonLd =
   jsonLd={[
     articleJsonLd,
     ...(faqJsonLd ? [faqJsonLd] : []),
-    ...(relatedItemListJsonLd ? [relatedItemListJsonLd] : []),
+    ...relatedLists,
   ]}
 >
   <InfoPage
@@ -117,59 +111,18 @@ const relatedItemListJsonLd =
     h1={title}
     editorialDates={editorialDates}
   >
-    <div class="prose prose-neutral max-w-none">
+    <div data-editorial-content class="prose prose-neutral max-w-none">
       <Content />
     </div>
 
-    {related.length > 0 && (
-      <section class="mt-16 rounded-[32px] border border-neutral-100 bg-neutral-50 p-8 md:p-10">
-        <h2 class="mb-6 text-2xl font-black tracking-tight text-neutral-900">
-          Passende Vergleiche im Bereich {catName}
-        </h2>
-
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {related.map((v) => (
-            <a
-              href={`/vergleiche/${v.slug}/`}
-              class="group flex items-center rounded-2xl border border-neutral-200 bg-white p-4 transition-all hover:border-blue-500 hover:shadow-md"
-            >
-              <span class="mr-3 text-blue-600 transition-transform group-hover:translate-x-1">
-                →
-              </span>
-              <span class="text-sm font-bold text-neutral-800 transition-colors group-hover:text-blue-600">
-                {v.data.title}
-              </span>
-            </a>
-          ))}
-        </div>
-      </section>
-    )}
-
-    <section class="relative mt-8 overflow-hidden rounded-[32px] bg-blue-600 p-8 text-white md:p-10">
-      <div
-        class="pointer-events-none absolute right-0 top-0 select-none p-8 text-8xl font-black italic opacity-10 md:text-9xl"
-        aria-hidden="true"
-      >
-        {catName}
-      </div>
-
-      <div class="relative z-10">
-        <h2 class="mb-4 text-2xl font-black">
-          Konkrete Produkte aus {catName}
-        </h2>
-
-        <p class="mb-8 max-w-xl font-medium leading-relaxed text-blue-100">
-          Wenn Sie nach dem Vergleich konkrete Geräte ansehen möchten, finden Sie
-          hier passende Empfehlungen aus derselben Kategorie.
-        </p>
-
-        <a
-          href={`/empfehlungen/${current.kategorie}/`}
-          class="inline-flex items-center rounded-xl bg-white px-8 py-4 text-sm font-black text-blue-600 transition-all hover:bg-neutral-100 active:scale-95"
-        >
-          Alle {catName} Empfehlungen ansehen →
+    <RelatedRecommendations id="related-comparisons" title="Vergleiche zum Thema" items={related} />
+    <RelatedRecommendations id="related-products" title="Geräte zum Thema" items={products} />
+    {related.length === 0 && products.length === 0 && (
+      <p class="mt-10">
+        <a class="font-semibold text-blue-800 hover:underline" href={`/empfehlungen/${current.kategorie}/`}>
+          Alle Empfehlungen in der Kategorie {catName} ansehen
         </a>
-      </div>
-    </section>
+      </p>
+    )}
   </InfoPage>
 </BaseLayout>
