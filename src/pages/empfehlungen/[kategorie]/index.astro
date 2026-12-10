@@ -296,7 +296,7 @@ const canonical = `${SITE}/empfehlungen/${kategorie}/`;
   canonical={canonical}
   robots={filtered.length > 0 ? "index, follow" : "noindex, follow"}
 >
-  <main class="mx-auto max-w-6xl px-4 py-10 md:py-14">
+  <div class="mx-auto max-w-6xl px-4 py-10 md:py-14">
     <header class="mb-12 max-w-3xl">
       <p class="mb-3 text-sm font-semibold text-blue-700">
         {currentCategory.label}
@@ -460,5 +460,5 @@ const canonical = `${SITE}/empfehlungen/${kategorie}/`;
         </a>
       </div>
     </section>
-  </main>
+  </div>
 </BaseLayout>
