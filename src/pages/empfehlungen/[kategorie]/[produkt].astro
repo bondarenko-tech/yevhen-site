@@ -48,7 +48,7 @@ const categoryLabelMap = {
 };
 const categoryLabel = categoryLabelMap[kategorie as keyof typeof categoryLabelMap] ?? "Technik";
 const title = n.title;
-const description = n.description?.slice(0, 155) || `${n.title} verständlich erklärt: Einsatzbereiche, wichtige Eigenschaften und Alternativen im Überblick.`;
+const description = n.description || `${n.title} verständlich erklärt: Einsatzbereiche, wichtige Eigenschaften und Alternativen im Überblick.`;
 const editorialDates = resolveEditorialDates(entry.data);
 const canonical = `${SITE}/empfehlungen/${kategorie}/${produkt}/`;
 

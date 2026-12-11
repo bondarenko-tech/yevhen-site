@@ -1,3 +1,5 @@
+import { resolveSeoFields } from "./fields.mjs";
+
 type ArticleSchemaParams = {
   title: string;
   description: string;
@@ -21,11 +23,12 @@ export function buildArticleSchema({
   organizationName = "Bondarenko Empfehlungen",
   logoUrl = `${SITE}/og/site.webp`,
 }: ArticleSchemaParams) {
+  const seo = resolveSeoFields({ title, description });
   return {
     "@type": "Article",
     "@id": `${canonical}#article`,
-    headline: title,
-    description,
+    headline: seo.title,
+    description: seo.description,
     url: canonical,
     mainEntityOfPage: {
       "@type": "WebPage",

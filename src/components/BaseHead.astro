@@ -8,6 +8,7 @@ interface Props {
   canonical?: string;
   robots?: string;
   image: DisplayImage;
+  imageAlt: string;
 }
 
 const {
@@ -17,6 +18,7 @@ const {
   canonical,
   robots = "index, follow",
   image,
+  imageAlt,
 } = Astro.props as Props;
 
 const site = "https://yevhenbondarenko.com";
@@ -39,26 +41,6 @@ function normalizeUrl(url: string) {
   }
   return u.toString();
 }
-
-function safeDescription(text?: string): string {
-  const base =
-    text?.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() ||
-    "Unabhängige Produktübersichten und verständliche Technik-Vergleiche für Smart Home, Sicherheit und Haushalt.";
-
-  if (base.length <= 155) return base;
-  const cut = base.slice(0, 156);
-  return cut.slice(0, cut.lastIndexOf(" ")).trim() + "...";
-}
-
-function safeTitle(text?: string): string {
-  const base = text?.replace(/\s+/g, " ").trim() || siteName;
-  if (base.length <= 65) return base;
-  const cut = base.slice(0, 66);
-  return cut.slice(0, cut.lastIndexOf(" ")).trim() + "...";
-}
-
-const finalTitle = safeTitle(title);
-const finalDescription = safeDescription(description);
 
 const finalUrl = normalizeUrl(currentUrl);
 // Если canonical передан вручную, делаем его абсолютным, если нет — берем нормализованный текущий
@@ -85,21 +67,21 @@ const ogType = "website";
 <link rel="alternate" hreflang="de" href={canonicalUrl} />
 <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
 
-<title>{finalTitle}</title>
+<title>{title}</title>
 <link rel="canonical" href={canonicalUrl} />
 
-<meta name="description" content={finalDescription} />
+<meta name="description" content={description} />
 <meta name="robots" content={finalRobots} />
 <meta name="author" content="Yevhen Bondarenko" />
 <meta name="language" content="de" />
 
 <meta property="og:type" content={ogType} />
 <meta property="og:site_name" content={siteName} />
-<meta property="og:title" content={finalTitle} />
-<meta property="og:description" content={finalDescription} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
 <meta property="og:url" content={finalUrl} />
 <meta property="og:image" content={ogImage} />
-<meta property="og:image:alt" content={finalTitle} />
+<meta property="og:image:alt" content={imageAlt} />
 <meta property="og:image:width" content={String(image.width)} />
 <meta property="og:image:height" content={String(image.height)} />
 <meta property="og:locale" content="de_DE" />
@@ -107,6 +89,6 @@ const ogType = "website";
 <meta property="og:locale:alternate" content="de_CH" />
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={finalTitle} />
-<meta name="twitter:description" content={finalDescription} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />

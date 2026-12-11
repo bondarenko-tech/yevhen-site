@@ -10,6 +10,7 @@ import Footer from "../components/Footer.astro";
 import type { CollectionEntry } from "astro:content";
 import { fallbackImage, resolveDisplayImage, resolveSocialPreview, socialImageMetadata, type EditorialImage } from "../lib/images/editorial-images";
 import type { ResolvedEditorialDates } from "../lib/utils/editorialDates";
+import { legacySocialImageAlt, resolveSeoFields } from "../lib/seo/fields.mjs";
 
 interface LayoutProps {
   title?: string;
@@ -26,7 +27,7 @@ interface LayoutProps {
 
 const BASE_URL = "https://yevhenbondarenko.com";
 
-let {
+const {
   title,
   description,
   canonical,
@@ -38,8 +39,6 @@ let {
   produkt,
   editorialDates,
 } = Astro.props as LayoutProps;
-
-const clean = (s: string) => s.trim().replace(/\s+/g, " ");
 
 function normalizeUrl(url: string) {
   const u = new URL(url, BASE_URL);
@@ -53,34 +52,11 @@ function normalizeUrl(url: string) {
   return u.toString();
 }
 
-function safeMetaDescription(src?: string) {
-  const base =
-    src?.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() ||
-    "Unabhängige Produktübersichten, technische Einordnung und verständliche Vergleiche für Zuhause.";
-
-  return base.length <= 155
-    ? base
-    : base.slice(0, 155).replace(/\s+\S*$/, "").trim();
-}
-
 const currentUrl = normalizeUrl(Astro.url.pathname);
 const canonicalUrl = normalizeUrl(canonical ?? currentUrl);
 
-if (produkt) {
-  title = title ?? clean(produkt.data.title);
-
-  description = safeMetaDescription(
-    description ??
-      produkt.data.description ??
-      produkt.data.teaser ??
-      produkt.data.title
-  );
-}
-
-const computedTitle =
-  title ?? "Technik Übersichten, Vergleiche & Erklärungen | Yevhen Bondarenko";
-
-const computedDescription = safeMetaDescription(description);
+const { title: computedTitle, description: computedDescription } =
+  resolveSeoFields({ title, description, product: produkt?.data });
 
 const computedImage = coverImage !== undefined
   ? socialImageMetadata(await resolveSocialPreview(coverImage, canonicalUrl))
@@ -168,6 +144,7 @@ const jsonLdGraph = {
       canonical={canonicalUrl}
       robots={robots}
       image={computedImage}
+      imageAlt={legacySocialImageAlt(computedTitle)}
     />
 
     <script
