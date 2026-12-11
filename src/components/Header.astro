@@ -10,9 +10,9 @@ const navItems = [
 ---
 
 <header class="sticky top-0 z-50 border-b border-neutral-200/80 bg-white/92 backdrop-blur">
-  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-6">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-4 md:px-6 lg:gap-0">
     <!-- Logo / Brand -->
-    <a href="/" class="shrink-0">
+    <a href="/" class="min-w-0 [overflow-wrap:anywhere] lg:shrink-0">
       <div class="leading-tight">
         <div class="text-[26px] font-extrabold tracking-tight text-neutral-950">
           Bondarenko Empfehlungen
@@ -53,9 +53,9 @@ const navItems = [
       type="button"
       aria-expanded="false"
       aria-controls="mobile-menu"
-      class="inline-flex items-center justify-center rounded-xl border border-neutral-200 p-3 text-neutral-800 transition hover:bg-neutral-50 lg:hidden"
+      class="inline-flex shrink-0 items-center justify-center rounded-xl border border-neutral-200 p-3 text-neutral-800 transition hover:bg-neutral-50 lg:hidden"
     >
-      <span class="sr-only">Menü öffnen</span>
+      <span id="menu-button-label" class="sr-only">Menü öffnen</span>
       <svg
         id="menu-icon-open"
         xmlns="http://www.w3.org/2000/svg"
@@ -113,15 +113,23 @@ const navItems = [
   const menu = document.getElementById("mobile-menu");
   const iconOpen = document.getElementById("menu-icon-open");
   const iconClose = document.getElementById("menu-icon-close");
+  const label = document.getElementById("menu-button-label");
 
-  if (button && menu && iconOpen && iconClose) {
-    button.addEventListener("click", () => {
-      const isOpen = !menu.classList.contains("hidden");
+  if (button && menu && iconOpen && iconClose && label) {
+    const setOpen = (open: boolean) => {
+      menu.classList.toggle("hidden", !open);
+      iconOpen.classList.toggle("hidden", open);
+      iconClose.classList.toggle("hidden", !open);
+      button.setAttribute("aria-expanded", String(open));
+      label.textContent = open ? "Menü schließen" : "Menü öffnen";
+    };
 
-      menu.classList.toggle("hidden");
-      iconOpen.classList.toggle("hidden");
-      iconClose.classList.toggle("hidden");
-      button.setAttribute("aria-expanded", String(!isOpen));
+    button.addEventListener("click", () => setOpen(button.getAttribute("aria-expanded") !== "true"));
+    button.closest("header")?.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || button.getAttribute("aria-expanded") !== "true") return;
+      event.preventDefault();
+      setOpen(false);
+      button.focus();
     });
   }
 </script>

@@ -93,3 +93,36 @@
 .prose tr:nth-child(even) td {
   background: #f9fafb; /* neutral-50 */
 }
+
+.editorial-table-scroll {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin-block: 1.5rem;
+  overflow-x: auto;
+}
+
+.prose .editorial-table-scroll > table {
+  margin-block: 0;
+  overflow-wrap: break-word;
+}
+
+.editorial-table-scroll:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+
+@media (max-width: 639px) {
+  .editorial-table-scroll th,
+  .editorial-table-scroll td {
+    padding-inline: 0.75rem;
+  }
+}
+
+.prose iframe {
+  max-inline-size: 100%;
+}
+
+.prose iframe[width="315"][height="560"] {
+  aspect-ratio: 315 / 560;
+  height: auto;
+}

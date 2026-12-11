@@ -164,3 +164,27 @@ const jsonLdGraph = {
     <Footer />
   </body>
 </html>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".editorial-table-scroll").forEach((wrapper, index) => {
+    const table = wrapper.querySelector("table");
+    if (!table) return;
+
+    const update = () => {
+      if (wrapper.scrollWidth > wrapper.clientWidth + 1) {
+        wrapper.tabIndex = 0;
+        wrapper.setAttribute("role", "region");
+        wrapper.setAttribute("aria-label", `Tabelle ${index + 1}, horizontal scrollbar`);
+      } else {
+        wrapper.removeAttribute("tabindex");
+        wrapper.removeAttribute("role");
+        wrapper.removeAttribute("aria-label");
+      }
+    };
+
+    const observer = new ResizeObserver(update);
+    observer.observe(wrapper);
+    observer.observe(table);
+    update();
+  });
+</script>

@@ -50,12 +50,15 @@ const description = "Übersicht aller analysierten Technikgeräte.";
 
     </header>
 
+    <label for="q" class="sr-only">Produkte nach Modell oder Marke suchen</label>
     <input
       id="q"
       type="search"
       placeholder="Suche nach Modell oder Marke..."
       class="w-full max-w-xl border rounded-xl px-4 py-3 mb-8"
     />
+
+    <p id="catalog-search-status" class="mb-6 text-neutral-600" role="status" hidden></p>
 
     <section id="cards" class="grid md:grid-cols-3 gap-6">
       {view.map((item) => (
@@ -85,15 +88,21 @@ const description = "Übersicht aller analysierten Technikgeräte.";
   <script is:inline>
     const q = document.getElementById("q");
     const cards = document.querySelectorAll("#cards a");
+    const status = document.getElementById("catalog-search-status");
 
-    if (q) {
+    if (q && status) {
       q.addEventListener("input", () => {
         const val = q.value.toLowerCase();
+        let matches = 0;
 
         cards.forEach((card) => {
           const text = card.dataset.title || "";
-          card.style.display = text.includes(val) ? "block" : "none";
+          const visible = text.includes(val);
+          card.style.display = visible ? "block" : "none";
+          if (visible) matches++;
         });
+        status.hidden = matches > 0;
+        status.textContent = matches > 0 ? "" : "Keine passenden Produkte gefunden.";
       });
     }
   </script>

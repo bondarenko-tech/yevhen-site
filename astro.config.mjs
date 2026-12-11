@@ -10,6 +10,7 @@ import checkBuiltSeo from "./src/integrations/check-built-seo.mjs";
 import checkBuiltCatalog from "./src/integrations/check-built-catalog.mjs";
 import qualifyBuiltAffiliateLinks from "./src/integrations/qualify-built-affiliate-links.mjs";
 import normalizeEditorialHeadings from "./src/integrations/normalize-editorial-headings.mjs";
+import wrapEditorialTables from "./src/integrations/wrap-editorial-tables.mjs";
 
 export default defineConfig({
   site: "https://yevhenbondarenko.com",
@@ -17,7 +18,7 @@ export default defineConfig({
 
   integrations: [
     tailwind(),
-    mdx({ rehypePlugins: [normalizeEditorialHeadings] }),
+    mdx({ rehypePlugins: [normalizeEditorialHeadings, wrapEditorialTables] }),
     checkBuiltImages(),
     checkBuiltHeadings(),
     checkBuiltMain(),

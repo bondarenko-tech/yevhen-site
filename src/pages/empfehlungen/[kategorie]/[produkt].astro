@@ -80,8 +80,8 @@ const breadcrumb = [
   robots="index, follow"
 >
   <div id="top" class="mx-auto max-w-[1120px] px-4 py-8 md:py-12">
-    <article class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
-      <div>
+    <article class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div class="min-w-0">
         <!-- HEADER: единственная Amazon-кнопка на странице -->
         <header class="mb-8">
           <p class="mb-3 text-sm font-medium text-blue-700">{categoryLabel}</p>
@@ -107,8 +107,8 @@ const breadcrumb = [
 
         <!-- PRODUKTBILD + VIDEO + KURZÜBERBLICK -->
         <section class="mb-8 rounded-3xl border border-neutral-200 bg-white p-4 shadow-sm md:p-6">
-          <div class="grid gap-6 md:grid-cols-[minmax(0,1fr)_300px] md:items-start">
-            <div>
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1fr)_300px] md:items-start">
+            <div class="min-w-0">
               {stringImage ? (
                 <img
                   src={stringImage.src}
