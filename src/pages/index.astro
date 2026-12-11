@@ -1,4 +1,5 @@
 ---
+import { byPublicationDate } from "../lib/catalog-order";
 export const prerender = true;
 
 import { Image } from "astro:assets";
@@ -7,9 +8,7 @@ import { getCollection } from "astro:content";
 
 const vergleiche = await getCollection("vergleiche");
 
-const latestVergleiche = vergleiche
-  .sort((a, b) => new Date(b.data.datum ?? 0).getTime() - new Date(a.data.datum ?? 0).getTime())
-  .slice(0, 3);
+const latestVergleiche = byPublicationDate(vergleiche).slice(0, 3);
 
 const title = "Smarte Geräte für Zuhause – einfach erklärt | Yevhen Bondarenko";
 const description =

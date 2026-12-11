@@ -1,3 +1,4 @@
+import { compareKeys } from "../lib/catalog-order";
 import type { APIRoute } from "astro";
 import { getEditorialLastmod } from "../lib/utils/editorialDates";
 import { getCollection } from "astro:content";
@@ -71,7 +72,7 @@ export const GET: APIRoute = async () => {
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 >
-${urls.join("\n")}
+${urls.sort(compareKeys).join("\n")}
 </urlset>`;
 
   return new Response(xml.trim(), {

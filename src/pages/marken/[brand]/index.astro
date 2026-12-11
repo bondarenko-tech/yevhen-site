@@ -1,4 +1,6 @@
 ---
+import { collectCatalogBrands } from "../../../lib/catalog-brands";
+import { byPublicationDate, compareGerman } from "../../../lib/catalog-order";
 export const prerender = true;
 
 import BaseLayout from "../../../layouts/BaseLayout.astro";
@@ -9,30 +11,9 @@ import { getRedirectSources } from "../../../lib/redirects";
 export async function getStaticPaths() {
   const produkte = await getCollection("produkte");
 
-  const brandMap = new Map<string, string>();
-
-  for (const entry of produkte) {
-    const brand = entry.data?.brand;
-
-    if (!brand || typeof brand !== "string") continue;
-
-    const brandName = brand.trim();
-    const brandSlug = makeSlug(brandName);
-
-    if (!brandSlug) continue;
-
-    if (!brandMap.has(brandSlug)) {
-      brandMap.set(brandSlug, brandName);
-    }
-  }
-
-  return Array.from(brandMap.entries()).map(([brandSlug, brandName]) => ({
-    params: {
-      brand: brandSlug,
-    },
-    props: {
-      brandName,
-    },
+  return collectCatalogBrands(produkte).map(({ slug, name }) => ({
+    params: { brand: slug },
+    props: { brandName: name },
   }));
 }
 
@@ -80,29 +61,14 @@ function getProductUrl(entry: any) {
   return `/empfehlungen/${category}/${slug}/`;
 }
 
-function getTimestamp(value: unknown) {
-  if (!value) return 0;
-
-  const date = new Date(value as string | number | Date);
-  const timestamp = date.getTime();
-
-  return Number.isNaN(timestamp) ? 0 : timestamp;
-}
-
-const brandProducts = produkte
+const brandProducts = byPublicationDate(produkte
   .filter((entry) => {
     const brand = entry.data?.brand;
 
     if (!brand || typeof brand !== "string") return false;
 
     return makeSlug(brand) === brandSlug;
-  })
-  .sort((a, b) => {
-    const dateA = getTimestamp(a.data?.datum);
-    const dateB = getTimestamp(b.data?.datum);
-
-    return dateB - dateA;
-  });
+  }));
 
 const productCount = brandProducts.length;
 
@@ -116,7 +82,7 @@ const categories = Array.from(
       )
       .map((category) => category.trim())
   )
-).sort((a, b) => a.localeCompare(b, "de"));
+).sort(compareGerman);
 
 // Do not link to category URLs that redirect to another page.
 const redirectedCategoryPaths = await getRedirectSources();
@@ -191,14 +157,13 @@ const unclassifiedProducts = brandProducts.filter((entry) => getProductType(entr
 
 // Match alternatives by the same device family, never merely by the broad category.
 // Show all genuine matches rather than an arbitrary fixed number.
-const otherProducts = produkte
+const otherProducts = byPublicationDate(produkte
   .filter((entry) => {
     const brand = entry.data?.brand;
     const type = getProductType(entry);
     return typeof brand === "string" && makeSlug(brand) !== brandSlug &&
       type !== null && brandProductTypes.has(type);
-  })
-  .sort((a, b) => getTimestamp(b.data?.datum) - getTimestamp(a.data?.datum));
+  }));
 
 const alternativesByFamily = familyAdvice
   .map((family) => ({
@@ -354,6 +319,7 @@ const itemListSchema =
                 >
                   <a
                     href={productUrl}
+                    data-brand-product
                     class="block h-full"
                     aria-label={`${entry.data.title} ansehen`}
                   >

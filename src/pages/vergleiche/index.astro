@@ -1,4 +1,5 @@
 ---
+import { byPublicationDate } from "../../lib/catalog-order";
 export const prerender = true;
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -15,11 +16,7 @@ const title = "Technik Vergleiche 2026 – Smart Home, Sicherheit & Haushalt";
 const description =
   "Vergleiche für Smart Home, Sicherheit, WLAN und Haushaltstechnik. Praxisnah erklärt, damit Sie schneller das passende Gerät finden.";
 
-const vergleiche = (await getCollection("vergleiche")).sort((a, b) => {
-  const dateA = new Date(a.data.datum ?? 0).getTime();
-  const dateB = new Date(b.data.datum ?? 0).getTime();
-  return dateB - dateA;
-});
+const vergleiche = byPublicationDate(await getCollection("vergleiche"));
 ---
 
 <BaseLayout

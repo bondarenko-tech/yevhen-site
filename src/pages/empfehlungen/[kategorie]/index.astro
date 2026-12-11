@@ -1,4 +1,5 @@
 ---
+import { byPublicationDate } from "../../../lib/catalog-order";
 export const prerender = true;
 
 import BaseLayout from "../../../layouts/BaseLayout.astro";
@@ -35,19 +36,10 @@ const { kategorie } = Astro.params as { kategorie: string };
 
 const produkte = await getCollection("produkte");
 
-const filtered = produkte
-  .filter((p) => p.data.kategorie === kategorie)
-  .sort((a, b) => {
-    const aFeatured = a.data.featured ? 1 : 0;
-    const bFeatured = b.data.featured ? 1 : 0;
-
-    if (aFeatured !== bFeatured) return bFeatured - aFeatured;
-
-    return (
-      new Date(b.data.datum ?? 0).getTime() -
-      new Date(a.data.datum ?? 0).getTime()
-    );
-  });
+const filtered = byPublicationDate(
+  produkte.filter((entry) => entry.data.kategorie === kategorie),
+  { featuredFirst: true },
+);
 
 const categoryMap: Record<string, CategoryInfo> = {
   sicherheit: {

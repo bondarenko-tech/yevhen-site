@@ -1,4 +1,6 @@
 ---
+import { collectCatalogBrands } from "../../../lib/catalog-brands";
+import { byPublicationDate } from "../../../lib/catalog-order";
 export const prerender = true;
 
 import BaseLayout from "../../../layouts/BaseLayout.astro";
@@ -9,41 +11,14 @@ import { getRedirectSources } from "../../../lib/redirects";
 export async function getStaticPaths() {
   const produkte = await getCollection("produkte");
   const redirectSources = await getRedirectSources();
-  const paths = [];
-  const seen = new Set<string>();
-
-  for (const entry of produkte) {
-    const brand = entry.data?.brand;
-    const category = entry.data?.kategorie;
-
-    if (typeof brand !== "string" || !brand.trim()) continue;
-    if (typeof category !== "string" || !category.trim()) continue;
-
-    const brandName = brand.trim();
-    const categoryName = category.trim();
-    const brandSlug = makeSlug(brandName);
-    const categorySlug = makeSlug(categoryName);
-
-    if (!brandSlug || !categorySlug) continue;
-    if (redirectSources.has(`/marken/${brandSlug}/${categorySlug}/`)) continue;
-
-    const key = `${brandSlug}|${categorySlug}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-
-    paths.push({
-      params: {
-        brand: brandSlug,
-        kategorie: categorySlug,
-      },
-      props: {
-        brandName,
-        categoryName,
-      },
-    });
-  }
-
-  return paths;
+  return collectCatalogBrands(produkte).flatMap(({ slug, name, categories }) =>
+    categories
+      .filter(category => !redirectSources.has(`/marken/${slug}/${makeSlug(category)}/`))
+      .map(category => ({
+        params: { brand: slug, kategorie: makeSlug(category) },
+        props: { brandName: name, categoryName: category },
+      })),
+  );
 }
 
 const SITE =
@@ -87,14 +62,7 @@ function getProductUrl(entry: any) {
   return `/empfehlungen/${category}/${slug}/`;
 }
 
-function getTimestamp(value: unknown) {
-  if (!value) return 0;
-
-  const timestamp = new Date(value as string | number | Date).getTime();
-  return Number.isNaN(timestamp) ? 0 : timestamp;
-}
-
-const products = produkte
+const products = byPublicationDate(produkte
   .filter((entry) => {
     const brand = entry.data?.brand;
     const category = entry.data?.kategorie;
@@ -105,11 +73,7 @@ const products = produkte
       makeSlug(brand) === brandSlug &&
       makeSlug(category) === categorySlug
     );
-  })
-  .sort(
-    (a, b) =>
-      getTimestamp(b.data?.datum) - getTimestamp(a.data?.datum)
-  );
+  }));
 
 const productCount = products.length;
 const shouldIndex = productCount >= 1;
@@ -202,7 +166,7 @@ const currentProductTypes = new Set(
 const familyAdvice = productFamilies.filter((family) => currentProductTypes.has(family.id));
 
 // Only compare products in the same category and recognizable device family.
-const alternatives = produkte
+const alternatives = byPublicationDate(produkte
   .filter((entry) => {
     const brand = entry.data?.brand;
     const category = entry.data?.kategorie;
@@ -210,8 +174,7 @@ const alternatives = produkte
     return typeof brand === "string" && typeof category === "string" &&
       makeSlug(brand) !== brandSlug && makeSlug(category) === categorySlug &&
       type !== null && currentProductTypes.has(type);
-  })
-  .sort((a, b) => getTimestamp(b.data?.datum) - getTimestamp(a.data?.datum));
+  }));
 
 const alternativesByFamily = familyAdvice
   .map((family) => ({
@@ -320,6 +283,7 @@ const itemListSchema = shouldIndex
               >
                 <a
                   href={getProductUrl(entry)}
+                  data-brand-product
                   class="block h-full"
                   aria-label={`${entry.data.title} ansehen`}
                 >

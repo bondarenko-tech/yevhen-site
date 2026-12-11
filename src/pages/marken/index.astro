@@ -1,9 +1,9 @@
 ---
+import { collectCatalogBrands } from "../../lib/catalog-brands";
 export const prerender = true;
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-import { slugify as slugifyBrand } from "../../lib/slugify";
 
 const SITE =
   Astro.site?.toString().replace(/\/$/, "") ??
@@ -22,39 +22,7 @@ const breadcrumb = [
   { name: "Marken", url: canonical },
 ];
 
-const brandMap = new Map();
-
-for (const entry of produkte) {
-  const brand = entry.data.brand;
-
-  if (!brand || typeof brand !== "string") continue;
-
-  const name = brand.trim();
-  const slug = slugifyBrand(name);
-
-  if (!slug) continue;
-
-  if (!brandMap.has(slug)) {
-    brandMap.set(slug, {
-      name,
-      slug,
-      count: 0,
-      categories: new Set(),
-    });
-  }
-
-  const item = brandMap.get(slug);
-
-  item.count += 1;
-
-  if (entry.data.kategorie && typeof entry.data.kategorie === "string") {
-    item.categories.add(entry.data.kategorie);
-  }
-}
-
-const marken = Array.from(brandMap.values()).sort((a, b) =>
-  a.name.localeCompare(b.name, "de")
-);
+const marken = collectCatalogBrands(produkte);
 ---
 
 <BaseLayout
@@ -137,9 +105,9 @@ const marken = Array.from(brandMap.values()).sort((a, b) =>
 
             <p class="text-sm text-neutral-500 leading-relaxed font-medium">
               {marke.count} Empfehlung{marke.count === 1 ? "" : "en"}
-              {marke.categories.size > 0 && (
+              {marke.categories.length > 0 && (
                 <>
-                  {" "}in {Array.from(marke.categories).join(", ")}
+                  {" "}in {marke.categories.join(", ")}
                 </>
               )}
             </p>

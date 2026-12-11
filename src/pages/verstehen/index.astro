@@ -1,4 +1,5 @@
 ---
+import { byGermanTitle } from "../../lib/catalog-order";
 export const prerender = true;
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -13,7 +14,7 @@ const description = "Klare Erklärungen zu WLAN, Smart Home, Sicherheit und Stro
 
 // The former article redirects to the comparison; do not list it as a separate page.
 const entries = await getCollection("verstehen", (entry) => entry.slug !== "powerline-vs-mesh");
-const sorted = [...entries].sort((a, b) => (a.data.title ?? "").localeCompare(b.data.title ?? ""));
+const sorted = byGermanTitle(entries);
 
 const breadcrumb = [
   { name: "Startseite", url: `${SITE}/` },

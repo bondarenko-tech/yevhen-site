@@ -1,4 +1,5 @@
 ---
+import { byPublicationDate } from "../../lib/catalog-order";
 export const prerender = true;
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
@@ -6,17 +7,7 @@ import { kategorien } from "../../data/kategorien";
 
 const produkte = await getCollection("produkte");
 
-function parseDate(d?: string) {
-  if (!d) return 0;
-  const t = Date.now();
-  return Number.isNaN(t) ? 0 : t;
-}
-
-const sorted = [...produkte].sort(
-  (a, b) => parseDate(b.data.datum) - parseDate(a.data.datum)
-);
-
-const latest = sorted.slice(0, 12);
+const latest = byPublicationDate(produkte).slice(0, 12);
 const catMap = Object.fromEntries(kategorien.map((k) => [k.id, k.name]));
 
 const view = latest.map((p) => ({
