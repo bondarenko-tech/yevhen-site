@@ -155,9 +155,14 @@ const jsonLdGraph = {
   </head>
 
   <body class="bg-neutral-50 font-sans antialiased text-gray-900">
+    <a
+      href="#main-content"
+      data-skip-link
+      class="sr-only focus:not-sr-only focus:fixed focus:inset-x-3 focus:top-3 focus:z-[60] focus:w-fit focus:max-w-[calc(100%-1.5rem)] focus:whitespace-normal focus:rounded-md focus:bg-neutral-950 focus:px-4 focus:py-3 focus:font-semibold focus:text-white focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-blue-600"
+    >Zum Hauptinhalt springen</a>
     <Header />
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <slot />
     </main>
 

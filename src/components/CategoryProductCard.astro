@@ -1,5 +1,6 @@
 ---
 import type { NormalizedProduct } from "../lib/product-engine/types";
+import { displayImageSrc, fallbackImage } from "../lib/images/editorial-images";
 
 interface Props {
   p: NormalizedProduct;
@@ -7,10 +8,8 @@ interface Props {
 
 const { p } = Astro.props;
 
-const img =
-  typeof p.image === "string" && p.image.length > 0
-    ? p.image
-    : "/og-cover.jpg";
+const img = displayImageSrc(p.image);
+const decorativeImage = img === fallbackImage;
 
 const title = p.title ?? "";
 const teaser = p.teaser ?? "";
@@ -79,7 +78,8 @@ const fitText = fitMap[typ] ?? "Mehr zur Einordnung";
 
     <img
       src={img}
-      alt={title}
+      alt={decorativeImage ? "" : title}
+      data-image-role={decorativeImage ? "decorative" : undefined}
       class="h-full w-full object-contain mix-blend-multiply transition-transform duration-700 group-hover:scale-110"
       loading="lazy"
     />

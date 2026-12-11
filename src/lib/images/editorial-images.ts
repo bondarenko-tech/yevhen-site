@@ -30,6 +30,12 @@ const preview = {
 } as const;
 
 export const fallbackImage = "/og/site.webp";
+
+export function displayImageSrc(image?: string | Pick<ImageMetadata, "src"> | null): string {
+  const src = typeof image === "string" ? image : image?.src;
+  return src?.trim() ? src : fallbackImage;
+}
+
 const previewDirectory = "/og/generated/";
 
 type ImageSource = { file: string; width: number; height: number; hash: string };

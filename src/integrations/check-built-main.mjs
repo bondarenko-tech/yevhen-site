@@ -4,6 +4,7 @@ import { parse } from "parse5";
 const attr = (node, name) => node.attrs?.find(attribute => attribute.name === name)?.value;
 const roles = node => (attr(node, "role") ?? "").trim().split(/\s+/);
 const isMain = node => node.tagName === "main" || roles(node).includes("main");
+const textContent = node => node.value ?? (node.childNodes ?? []).map(textContent).join("");
 const hides = node =>
   attr(node, "hidden") !== undefined || attr(node, "inert") !== undefined ||
   attr(node, "aria-hidden") === "true" ||
@@ -34,7 +35,7 @@ export function inspectMain(html) {
     if (node.tagName === "a" && (
       attr(node, "data-skip-link") !== undefined || attr(node, "id") === "skip-link" ||
       (attr(node, "class") ?? "").split(/\s+/).includes("skip-link")
-    )) skipLinks.push(node);
+    )) skipLinks.push({ node, visible: !notVisible });
 
     for (const child of node.childNodes ?? []) {
       collect(child, main ? node : parentMain, notVisible);
@@ -45,6 +46,10 @@ export function inspectMain(html) {
   const visible = landmarks.filter(landmark => landmark.visible);
   if (visible.length !== 1 || visible[0].node.tagName !== "main") {
     errors.push(`expected one visible native main landmark, found ${visible.length}`);
+  }
+  const main = visible[0]?.node;
+  if (!main || attr(main, "id") !== "main-content" || attr(main, "tabindex") !== "-1") {
+    errors.push('main must have id="main-content" and tabindex="-1"');
   }
 
   for (const { node } of landmarks) {
@@ -59,8 +64,15 @@ export function inspectMain(html) {
     }
   }
 
-  for (const link of skipLinks) {
+  if (skipLinks.length !== 1) {
+    errors.push(`expected one skip link, found ${skipLinks.length}`);
+  }
+  for (const { node: link, visible: linkVisible } of skipLinks) {
     const href = attr(link, "href") ?? "";
+    if (!linkVisible || attr(link, "data-skip-link") === undefined || href !== "#main-content" ||
+        attr(link, "tabindex") === "-1" || textContent(link).trim() !== "Zum Hauptinhalt springen") {
+      errors.push("expected a focusable, marked skip link to main-content with the German label");
+    }
     let target;
     if (href.startsWith("#") && href.length > 1) {
       try {

@@ -2,6 +2,7 @@
 import type { ImageMetadata } from "astro";
 import { type NormalizedProduct } from "../lib/product-engine";
 import { slugify } from "../lib/slugify";
+import { displayImageSrc, fallbackImage } from "../lib/images/editorial-images";
 
 export interface Props {
   current: NormalizedProduct;
@@ -39,23 +40,11 @@ type ProductImage =
   | null
   | undefined;
 
-function hasSrc(value: unknown): value is { src: string } {
-  return !!value && typeof value === "object" && "src" in value;
-}
-
 async function resolveImageSrc(image: ProductImage): Promise<string> {
-  if (!image) return "/og-cover.jpg";
-
-  if (typeof image === "string") {
-    return image;
-  }
-
-  if (hasSrc(image)) {
-    return image.src;
-  }
-
-  const mod = await image;
-  return mod.default.src;
+  const resolved = await image;
+  return displayImageSrc(resolved && typeof resolved === "object" && "default" in resolved
+    ? resolved.default
+    : resolved);
 }
 
 const relatedProductsWithImage = await Promise.all(
@@ -75,7 +64,8 @@ const relatedProductsWithImage = await Promise.all(
       <div class="aspect-square mb-6 bg-neutral-50 rounded-2xl p-4 flex items-center justify-center overflow-hidden">
         <img 
           src={p.imageSrc}
-          alt={p.title}
+          alt={p.imageSrc === fallbackImage ? "" : p.title}
+          data-image-role={p.imageSrc === fallbackImage ? "decorative" : undefined}
           class="max-h-full w-auto object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-110"
           loading="lazy"
         />

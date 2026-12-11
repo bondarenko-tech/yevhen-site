@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { slugify } from "../lib/slugify";
+import { displayImageSrc, fallbackImage } from "../lib/images/editorial-images";
 
 export interface Props {
   produkt: CollectionEntry<"produkte">;
@@ -12,7 +13,8 @@ const data = produkt.data;
 const brandName = typeof data.brand === "string" ? data.brand : data.brand?.name ?? null;
 const brandSlug = brandName ? slugify(brandName) : null;
 
-const image = typeof data.image === "string" && data.image.length > 0 ? data.image : "/og-cover.jpg";
+const image = displayImageSrc(data.image);
+const decorativeImage = image === fallbackImage || data.imageDecorative === true;
 
 const price = typeof data.preis === "number"
   ? new Intl.NumberFormat("de-DE", {
@@ -82,7 +84,8 @@ const price = typeof data.preis === "number"
       <div class="flex justify-center">
         <img
           src={image}
-          alt={data.title}
+          alt={decorativeImage ? "" : data.imageAlt ?? data.title}
+          data-image-role={decorativeImage ? "decorative" : undefined}
           class="max-h-[300px] object-contain"
         />
       </div>

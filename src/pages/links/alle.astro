@@ -5,6 +5,7 @@ export const prerender = true;
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { kategorien } from "../../data/kategorien";
+import { displayImageSrc } from "../../lib/images/editorial-images";
 
 const produkte = await getCollection("produkte");
 
@@ -20,7 +21,7 @@ const view = items.map((p) => ({
   title: p.data.title,
   teaser: p.data.description || p.data.teaser || "",
   link: `/empfehlungen/${p.data.kategorie}/${p.slug}/`,
-  image: p.data.image || "/og-cover.jpg",
+  image: displayImageSrc(p.data.image),
   catLabel: catMap[p.data.kategorie] ?? "Technik",
 }));
 
