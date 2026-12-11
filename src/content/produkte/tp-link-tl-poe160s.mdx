@@ -1,0 +1,108 @@
+---
+title: "IP-Kamera ohne PoE-Switch anschließen – TP-Link TL-POE160S erklärt"
+link: "/empfehlungen/netzwerk/tp-link-tl-poe160s/"
+kategorie: "netzwerk"
+typ: "poe-injektor"
+brand: "TP-Link"
+sku: "B08R3ZHZ78"
+mpn: "TL-PoE160S"
+image: "/images/tp-link-tl-poe160s/cover.webp"
+imageAi: true
+imageAlt: "KI-Illustration eines schwarzen PoE-Injektors mit zwei RJ45-Anschlüssen, grüner Kontrollleuchte und Befestigungslaschen vor hellblauem Hintergrund."
+teaser: "Eine einzelne PoE-Kamera mit Strom versorgen, ohne den vorhandenen Router auszutauschen oder einen PoE-Switch anzuschaffen."
+description: "TP-Link TL-POE160S: Gigabit-PoE+-Injektor für eine Kamera oder einen Accesspoint. Anschluss, Leistungsgrenzen und Kompatibilität verständlich erklärt."
+linkExtern: "https://link.amazon/B06XfijHW"
+datum: "2026-12-11"
+datePublished: "2026-12-11"
+dateModified: "2026-12-11"
+tags:
+  - "PoE-Injektor"
+  - "Power over Ethernet"
+  - "PoE+"
+  - "IP-Kamera"
+  - "Accesspoint"
+  - "Gigabit-Ethernet"
+kurzfakten:
+  - label: "PoE-Standard"
+    value: "IEEE 802.3af / 802.3at"
+  - label: "PoE-Ausgangsleistung"
+    value: "Bis zu 30 W am Injektor"
+  - label: "Netzwerkanschlüsse"
+    value: "2 × RJ45, 10/100/1000 Mbit/s"
+  - label: "Versorgbare Endgeräte"
+    value: "1 kompatibles PoE-Gerät"
+  - label: "Stromversorgung"
+    value: "100–240 V AC, 50/60 Hz"
+  - label: "Gehäuseabmessungen"
+    value: "125 × 59,4 × 36,8 mm (V1/V3)"
+  - label: "Betriebstemperatur"
+    value: "0 bis 40 °C (V1/V3)"
+  - label: "Luftfeuchtigkeit im Betrieb"
+    value: "10–90 %, nicht kondensierend (V1/V3)"
+  - label: "Montage"
+    value: "Tischaufstellung oder Wandmontage"
+---
+
+Du möchtest eine Netzwerkkamera am Hauseingang anbringen, aber dort gibt es keine Steckdose. Dein Router hat zwar freie LAN-Anschlüsse, liefert darüber jedoch keinen Strom. Für eine solche Installation ist der TP-Link TL-POE160S eine interessante Lösung: Er ergänzt die vorhandene Netzwerkverbindung um die Stromversorgung, sofern die Kamera dafür ausgelegt ist.
+
+Der Vorteil liegt vor allem bei kleinen Installationen. Statt einen zusätzlichen Switch für mehrere Geräte zu kaufen, kannst du gezielt eine bestehende LAN-Verbindung mit PoE ausstatten. Die Stromversorgung des Injektors bleibt beispielsweise im Haus neben dem Router.
+
+## Wie ein PoE-Injektor funktioniert
+
+PoE steht für Power over Ethernet. Dabei überträgt ein geeignetes Netzwerkkabel gleichzeitig Daten und elektrische Energie. Der Injektor wird zwischen das vorhandene Netzwerk und das Endgerät gesetzt. Er hat einen Eingang für die Netzwerkdaten und einen Ausgang, an dem zusätzlich die Versorgungsspannung bereitgestellt wird.
+
+Eine normale FRITZ!Box oder ein anderer Router muss selbst kein PoE unterstützen. Ein freier Ethernet-Anschluss genügt auf der Netzwerkseite. Der Injektor ersetzt allerdings weder den Router noch einen WLAN-Accesspoint oder einen Videorekorder. Er verteilt auch keinen Netzwerkanschluss auf mehrere Kameras. Ein vorhandener Internetanschluss wird dadurch nicht schneller.
+
+## So schließt du eine PoE-Kamera an
+
+1. Verbinde einen freien LAN-Port des Routers oder eines vorhandenen Switches mit dem Dateneingang des Injektors, üblicherweise mit `DATA IN` beschriftet.
+2. Führe ein zweites geeignetes Netzwerkkabel vom PoE-Ausgang, etwa `PWR+DATA OUT`, zur PoE-fähigen Buchse der Kamera. Beachte die Beschriftung und Anleitung deiner Hardwareversion.
+3. Schließe den Injektor mit dem passenden Netzkabel an eine Steckdose an. Die Stromversorgung eines erkannten, kompatiblen Endgeräts erfolgt automatisch.
+4. Warte, bis die Kamera gestartet ist. Prüfe anschließend in der Kamera-App oder im Router, ob das Gerät im Netzwerk erreichbar ist.
+
+Eine separate Konfiguration des Injektors ist nicht erforderlich. Die eigentliche Einrichtung der Kamera, einschließlich Benutzerkonto, Passwort, Netzwerkzugang und Aufzeichnung, erfolgt weiterhin nach deren eigener Anleitung.
+
+Die Steckdose wird also nicht vollständig überflüssig: Sie wird auf der Seite des Injektors benötigt, statt unmittelbar am Montageort der Kamera.
+
+## Welche Geräte passen und wie viel Leistung kommt an?
+
+Entscheidend ist der PoE-Standard des Endgeräts. Eine LAN-Buchse allein bedeutet nicht, dass eine Kamera darüber mit Strom versorgt werden kann. Suche im Datenblatt nach IEEE 802.3af oder IEEE 802.3at und prüfe den maximalen Leistungsbedarf. Das gilt auch für WLAN-Accesspoints und IP-Telefone.
+
+Die Angabe von 30 Watt bezieht sich auf die Leistung am Ausgang des Injektors. Wegen der Verluste auf der Leitung sind bei PoE+ nach IEEE 802.3at bis zu 25,5 Watt am Endgerät vorgesehen. Der ältere Standard IEEE 802.3af sieht dort bis zu 12,95 Watt vor. Eine Kamera mit einem maximalen Bedarf von beispielsweise 18 Watt kann daher grundsätzlich zu PoE+ passen, sofern der Hersteller die entsprechende Versorgung ausdrücklich unterstützt. Das ist ein Rechenbeispiel, keine Messung oder Kompatibilitätszusage für eine konkrete Kamera.
+
+Achte bei Außenkameras auch auf zusätzliche Verbraucher wie Infrarotbeleuchtung, Schwenkmotoren oder eine Heizung. Geräte mit höherem Leistungsbedarf oder ausschließlich passiver PoE-Versorgung sind nicht ohne Weiteres geeignet. Der TL-POE160S ist kein passiver 24-Volt-Adapter und kein PoE++-Injektor für Geräte, die zwingend IEEE 802.3bt benötigen.
+
+## Welches LAN-Kabel ist sinnvoll?
+
+Für eine übliche Gigabit-Installation reichen geeignete Cat-5e- oder Cat-6-Kabel mit Kupferadern aus. Bei der Planung einer normalen Ethernet-Kupferstrecke solltest du insgesamt höchstens 100 Meter einschließlich der Anschlussleitungen ansetzen. Der Injektor ist kein Repeater, der dieses Limit aufhebt. Leitungslänge, Kabelqualität, Verbindungen und Leistungsbedarf des Endgeräts beeinflussen die tatsächlich nutzbare Strecke.
+
+Vermeide insbesondere bei längeren PoE-Leitungen CCA-Kabel mit kupferbeschichteten Aluminiumadern. Sie haben einen höheren elektrischen Widerstand als vergleichbare Kupferleitungen. Warum eine höhere aufgedruckte Kabelkategorie allein nicht unbedingt einen Vorteil bietet, erklärt der Ratgeber [Cat 5e, Cat 6, Cat 7 oder Cat 8](/verstehen/cat5e-cat6-cat7-cat8-unterschied/).
+
+Der Injektor gehört in einen trockenen, ausreichend belüfteten Innenraum. Für eine Außenkamera müssen auch die außen verlegten Leitungen und Anschlüsse für die jeweiligen Umgebungsbedingungen geeignet sein. Bei Leitungen zwischen Gebäuden oder an exponierten Stellen sollte eine Elektrofachkraft das erforderliche Schutzkonzept beurteilen. Ein PoE-Injektor ersetzt keinen Überspannungs- oder Blitzschutz.
+
+## Was tun, wenn die Kamera nicht startet?
+
+Kontrolliere zuerst die Stromversorgung des Injektors und ob die beiden Netzwerkleitungen an den vorgesehenen Buchsen angeschlossen sind. Vergleiche anschließend den PoE-Standard und den maximalen Leistungsbedarf der Kamera mit den Angaben des Injektors. Ein kurzes, nachweislich funktionierendes Netzwerkkabel kann helfen, einen Fehler in der langen Leitung einzugrenzen.
+
+Startet die Kamera, ist aber in der App nicht erreichbar, prüfe die LAN-Verbindung zum Router und die Netzwerkeinstellungen der Kamera. Eine Betriebsanzeige allein bestätigt noch keine funktionierende Datenverbindung. Leuchtet die Anzeige anders als erwartet, nutze die Anleitung zur tatsächlichen Hardwareversion.
+
+## Wann ist ein PoE-Switch die bessere Wahl?
+
+Für eine einzelne Kamera oder einen einzelnen Accesspoint ist ein Injektor besonders praktisch, wenn bereits genügend normale LAN-Anschlüsse vorhanden sind. Sollen später mehrere Kameras dazukommen, sind einzelne Injektoren mit mehreren Netzanschlüssen und zusätzlichen Kabeln häufig unübersichtlich.
+
+In diesem Fall lohnt sich ein Blick auf den [TP-Link TL-SG1005P](/empfehlungen/netzwerk/tp-link-tl-sg1005p-poe-switch/) als Mehrport-Lösung. Prüfe dabei nicht nur die Anzahl der PoE-Anschlüsse, sondern auch das gemeinsame Leistungsbudget. Wer ein Endgerät ohne Ethernet-Anschluss betreiben möchte, benötigt dagegen eine andere Lösung.
+
+## Hardwareversion und Lieferumfang vor dem Kauf
+
+TP-Link führt das Modell auch unter der Bezeichnung POE160S. Diese Kaufberatung stützt sich auf die deutschen Produktangaben zu V1 und V3. Welche Hardwareversion unter der zugehörigen Amazon-ASIN tatsächlich geliefert wird, ließ sich nicht eindeutig feststellen. Prüfe die Versionsangabe auf dem Geräteetikett und wähle dazu die passende Anleitung im Downloadbereich.
+
+Für beide dokumentierten Versionen nennt der Hersteller den Injektor, ein Netzkabel, eine Installationsanleitung und Material zur Wandmontage. Bei V1 wird zusätzlich ein RJ45-Kabel aufgeführt; in der deutschen V3-Produktbeschreibung fehlt dieser Eintrag. Plane deshalb die benötigten Netzwerkkabel separat ein und prüfe beim Händler den aktuellen Lieferumfang, die Verfügbarkeit und den Preis.
+
+## Quellen und Transparenz
+
+Diese Kaufberatung beruht auf Herstellerangaben und den vorliegenden Angebotsinformationen. Ein eigener Praxistest wurde nicht durchgeführt. Das Titelbild ist eine symbolische KI-Illustration und kein Foto des Originalgeräts oder einer bestimmten Hardwareversion.
+
+- [TP-Link Deutschland: TL-POE160S, Produktinformationen und technische Daten (V1)](https://www.tp-link.com/de/business-networking/accessory/tl-poe160s/v1/)
+- [TP-Link Deutschland: POE160S, Produktinformationen und technische Daten (V3)](https://www.tp-link.com/de/business-networking/omada-accessory-poe-adapter/poe160s/v3/)
+- [TP-Link Deutschland: Downloadbereich und Installationsanleitungen](https://www.tp-link.com/de/support/download/poe160s/)
+- [TP-Link: Grundlagen und Leistungsgrenzen der PoE-Standards (Englisch)](https://service-provider.tp-link.com/faq/923/)
