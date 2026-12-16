@@ -65,7 +65,10 @@ export function inspectAltTexts(html, productPage = false) {
     }
 
     const key = folded(alt);
-    if (titles.includes(key)) warnings.push({ kind: "copies page title", src });
+    if (titles.includes(key)) {
+      if (role === "legacy") warnings.push({ kind: "copies page title", src });
+      else errors.push(`nonlegacy alt copies page title: ${src}`);
+    }
     const basename = src.split(/[?#]/)[0].split("/").at(-1);
     if (/\.(?:png|jpe?g|webp|svg|gif|avif)$/i.test(key) ||
       (/[-_]/.test(key) && key === folded(basename?.replace(/\.[^.]+$/, "")))) {
