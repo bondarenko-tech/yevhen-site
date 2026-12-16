@@ -1,0 +1,213 @@
+---
+title: "PoE-Kamera ohne PoE-Router anschließen – so geht’s"
+link: "/ratgeber/poe-kamera-ohne-poe-router-anschliessen/"
+kategorie: "netzwerk"
+typ: "ratgeber"
+image: "/images/poe-kamera-ohne-poe-router-schema.webp"
+imageAi: true
+imageAlt: "Anschlussschema einer PoE-Kamera über einen separat versorgten PoE-Injektor am LAN-Port eines Routers."
+teaser: "Dein Router liefert keinen Strom über LAN? So schließt du eine oder mehrere PoE-Kameras an und findest die passende Stromversorgung."
+description: "PoE-Kamera an einen normalen Router anschließen: So funktionieren PoE-Injektor und PoE-Switch. Mit Anschlussanleitung, Gerätewahl und Tipps zum PoE-Budget."
+featured: false
+familyFriendly: true
+tags:
+  - "PoE-Kamera"
+  - "PoE-Injektor"
+  - "PoE-Switch"
+  - "IP-Kamera anschließen"
+  - "Power over Ethernet"
+  - "Netzwerkkabel"
+  - "PoE+"
+  - "Heimnetzwerk"
+datum: "2026-12-16"
+dateModified: "2026-12-16"
+---
+
+Du möchtest eine Netzwerkkamera an der Haustür oder in der Garage installieren, aber an deinem Router gibt es keinen PoE-Anschluss? Einen neuen Router brauchst du deswegen nicht. Ein gewöhnlicher LAN-Anschluss reicht für die Datenverbindung aus. Den Strom für die Kamera kann ein PoE-Injektor oder ein PoE-Switch liefern.
+
+**Für eine einzelne Kamera ist ein passender PoE-Injektor meist die einfachste Lösung. Für mehrere Kameras lohnt sich ein PoE-Switch.** Voraussetzung ist in beiden Fällen, dass der PoE-Standard und die verfügbare Leistung zur jeweiligen Kamera passen.
+
+## Welche Lösung brauchst du wirklich?
+
+| Ausgangssituation | Sinnvolle Lösung |
+| --- | --- |
+| Eine PoE-Kamera, normaler Router | Ein aktiver PoE-Injektor |
+| Zwei bis vier PoE-Geräte | Ein kleiner PoE-Switch mit vier versorgten Anschlüssen |
+| Fünf bis acht PoE-Geräte oder späterer Ausbau | Ein größerer PoE-Switch mit entsprechendem Gesamtbudget |
+| Vorhandener PoE-Netzwerkrekorder oder PoE-Switch | Freien, kompatiblen Anschluss prüfen |
+| Kamera mit zugelassenem separatem Netzteil, Steckdose vorhanden | Normale LAN-Verbindung und passendes Kameranetzteil |
+
+Die Anzahl der Anschlüsse allein entscheidet nicht, wie viele Kameras du tatsächlich betreiben kannst. Vor dem Kauf musst du auch den Leistungsbedarf aller angeschlossenen Geräte berücksichtigen.
+
+## Warum die Kamera am normalen LAN-Port nicht startet
+
+PoE steht für Power over Ethernet. Dabei überträgt ein Netzwerkkabel sowohl Daten als auch elektrische Energie. Viele Überwachungskameras können auf diese Weise betrieben werden, sodass am Montageort keine zusätzliche Steckdose nötig ist.
+
+Ein gewöhnlicher LAN-Anschluss am Router stellt jedoch keine PoE-Stromversorgung bereit. Ist deine Kamera ausschließlich über PoE versorgt, bleibt sie ohne geeignete Stromquelle aus. Ein anderes LAN-Kabel löst dieses Problem nicht.
+
+Ob deine Kamera PoE unterstützt und welchen Standard sie benötigt, steht in ihrer Anleitung oder im technischen Datenblatt. Verlasse dich nicht allein auf die Form der Netzwerkbuchse: RJ45-Anschlüsse sehen bei Geräten mit und ohne PoE ähnlich aus.
+
+## Eine Kamera anschließen: So funktioniert ein PoE-Injektor
+
+Der Injektor ergänzt die Stromversorgung in der Netzwerkverbindung. Dein Router bleibt unverändert im Einsatz. Der Injektor benötigt seinerseits einen Netzanschluss.
+
+**Verkabelung:** Router (LAN) — Netzwerkkabel — PoE-Injektor — Netzwerkkabel — PoE-Kamera. Der Injektor wird zusätzlich an eine Steckdose angeschlossen.
+
+<figure>
+  <img src="/images/poe-kamera-ohne-poe-router-schema.webp" alt="Anschlussschema einer PoE-Kamera über einen separat versorgten PoE-Injektor am LAN-Port eines Routers." width="1200" height="900" loading="lazy" decoding="async" />
+  <figcaption>KI-Illustration</figcaption>
+</figure>
+
+### Anschluss in fünf Schritten
+
+1. Prüfe, welchen PoE-Standard deine Kamera benötigt.
+2. Verbinde einen freien LAN-Port des Routers mit der Daten-Eingangsbuchse des Injektors (zum Beispiel DATA IN).
+3. Verbinde dessen Strom-und-Daten-Ausgang (zum Beispiel PWR+DATA OUT) über ein zweites Netzwerkkabel mit der Kamera.
+4. Schließe den Injektor gemäß seiner Anleitung an die Stromversorgung an.
+5. Warte, bis die Kamera hochgefahren ist, und richte sie anschließend in der vorgesehenen App oder am kompatiblen Rekorder ein.
+
+Der Router ist dabei für die Netzverbindung zuständig. Der Injektor erzeugt weder ein eigenes WLAN noch eine Videoaufzeichnung.
+
+### Produktempfehlung für eine Kamera: TP-Link TL-POE160S
+
+Der TL-POE160S ist ein aktiver Gigabit-Injektor für die Standards IEEE 802.3af und 802.3at. Er kann am Ausgang maximal 30 W bereitstellen und besitzt einen Dateneingang sowie einen kombinierten Strom- und Datenausgang.
+
+Er passt insbesondere dann, wenn du eine kompatible Kamera nachrüstest, einen freien LAN-Port am Router hast und am Standort des Injektors eine Steckdose verfügbar ist. Benötigt deine Kamera mehr Leistung oder einen anderen PoE-Standard, ist dieses Modell nicht die richtige Wahl.
+
+Der Injektor versorgt nur ein Endgerät. Für mehrere Kameras sind mehrere Injektoren mit einzelnen Netzanschlüssen möglich, aber ein geeigneter Switch kann die Verkabelung vereinfachen.
+
+[Ausführliche Vorstellung des TP-Link TL-POE160S](/empfehlungen/netzwerk/tp-link-tl-poe160s/) · [Anschlussanleitung des Herstellers (PDF)](https://static.tp-link.com/upload/manual/2022/202211/20221117/7106509623%20TL-POE160S_IG.pdf)
+
+**Anzeige / Affiliate-Link: Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.**
+
+[TP-Link TL-POE160S – aktuellen Preis, Ausführung und Verfügbarkeit bei Amazon prüfen](https://link.amazon/B0fleKgyy)
+
+## Mehrere Kameras anschließen: Wann ein PoE-Switch sinnvoll ist
+
+Wenn du beispielsweise Kameras an der Haustür, am Stellplatz und hinter dem Haus installieren möchtest, kannst du die Stromversorgung zentral über einen PoE-Switch organisieren. Du brauchst dann nur eine Netzwerkverbindung vom Router zum Switch. Von dort führt ein eigenes Kabel zu jeder Kamera.
+
+**Verkabelung:** Router (LAN) — Switch (Netzwerk-Uplink) — je ein separates Netzwerkkabel von einem PoE-Port zu jeder Kamera. Der Switch hat eine eigene Stromversorgung.
+
+Verbinde den Router mit dem dafür vorgesehenen Netzwerkanschluss des Switches, bei den hier beschriebenen Modellen vorzugsweise mit dem Anschluss ohne PoE. Schließe die Kameras an die ausgewiesenen PoE-Ports an. Verwende das zum Switch passende Netzteil und halte dich an die Anschlussanleitung. Die Kameraeinrichtung erfolgt weiterhin über die dafür vorgesehene Software.
+
+### Für ein kleines Kameranetz: TP-Link TL-SG1005P
+
+Der TL-SG1005P besitzt fünf Gigabit-Netzwerkanschlüsse, von denen vier für PoE vorgesehen sind. Ein weiterer Anschluss lässt sich für die Verbindung zum Router verwenden. Die aktuelle V6-Ausführung unterstützt IEEE 802.3af/at mit bis zu 30 W je PoE-Port und insgesamt 65 W.
+
+Das bedeutet nicht, dass alle vier Anschlüsse gleichzeitig jeweils 30 W liefern können. Außerdem gibt es ältere Hardwareversionen: Die V1 unterstützt lediglich IEEE 802.3af und hat ein Gesamtbudget von 56 W. Prüfe daher besonders bei Restbeständen und Gebrauchtgeräten die Versionsnummer und die technischen Daten.
+
+Für zwei oder drei Kameras mit moderatem Leistungsbedarf kann der kleine Switch eine übersichtliche Lösung sein. Bei vier leistungsstarken Kameras kann das Strombudget dagegen zu knapp werden.
+
+[Ausführliche Vorstellung des TP-Link TL-SG1005P](/empfehlungen/netzwerk/tp-link-tl-sg1005p-poe-switch/) · [Technische Daten und Hardwareversionen bei TP-Link](https://www.tp-link.com/de/home-networking/soho-switch/tl-sg1005p/)
+
+**Anzeige / Affiliate-Link: Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.**
+
+[TP-Link TL-SG1005P – aktuellen Preis und Hardwareausführung bei Amazon prüfen](https://link.amazon/B09bniNOo)
+
+### Für einen späteren Ausbau: TP-Link TL-SG1210P
+
+Wenn du mehr als vier versorgte Netzwerkgeräte anschließen willst, ist der TL-SG1210P eine mögliche Alternative. Die dokumentierte V4-Ausführung bietet acht Gigabit-PoE+-Ports, einen weiteren Gigabit-RJ45-Port und einen Gigabit-SFP-Steckplatz. Die acht PoE-Ports unterstützen IEEE 802.3af/at; das gemeinsame PoE-Budget beträgt laut V4-Datenblatt 63 W.
+
+Der SFP-Steckplatz dient einer optionalen Glasfaser-Netzwerkverbindung mit geeignetem Modul. Für einen gewöhnlichen Router mit LAN-Anschluss musst du kein SFP-Modul kaufen.
+
+Wichtig: Dieser Switch hat zwar doppelt so viele PoE-Ports wie der TL-SG1005P, aber bei den genannten Hardwareausführungen kein größeres Leistungsbudget. Er lohnt sich eher für mehr Anschlüsse bei moderatem Gesamtbedarf. Wenn mehrere Kameras viel Strom benötigen, solltest du stattdessen einen Switch mit höherem PoE-Budget wählen.
+
+[Ausführliche Vorstellung des TP-Link TL-SG1210P](/empfehlungen/netzwerk/tp-link-tl-sg1210p-poe-switch/) · [Hersteller-Datenblatt und Anleitung für V4](https://www.tp-link.com/de/support/download/tl-sg1210p/v4/)
+
+**Anzeige / Affiliate-Link: Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.**
+
+[TP-Link TL-SG1210P – aktuellen Preis und Hardwareausführung bei Amazon prüfen](https://link.amazon/B0cLY491M)
+
+## PoE-Injektor oder PoE-Switch: Die drei Modelle im Vergleich
+
+| Merkmal | TL-POE160S | TL-SG1005P (V6) | TL-SG1210P (V4) |
+| --- | --- | --- | --- |
+| Gerätetyp | Injektor | Switch | Switch |
+| PoE-Ausgänge | 1 | 4 | 8 |
+| Unterstützte PoE-Standards | 802.3af/at | 802.3af/at | 802.3af/at |
+| Maximal am PoE-Ausgang | 30 W | 30 W pro Port | 30 W pro Port |
+| Gemeinsames PoE-Budget | 30 W | 65 W | 63 W |
+| Typischer Einsatz | Einzelne Kamera | Kleines Kameranetz | Mehr Anschlüsse bei ausreichendem Budget |
+
+Die Angaben beziehen sich auf die dokumentierten Hardwareausführungen, nicht auf jede unter derselben Modellbezeichnung angebotene Variante. Maßgeblich sind die Angaben der tatsächlich gelieferten Version und des zugehörigen Netzteils. Alle drei Geräte sind Stromspender für passende Netzwerkgeräte, keine Videoaufzeichnungsgeräte.
+
+## PoE-Leistung richtig planen
+
+Die wichtigsten Standards unterscheiden sich durch die verfügbare Leistung. Bei IEEE 802.3af (PoE) kann die Stromquelle bis zu 15,4 W pro Port bereitstellen; bei IEEE 802.3at (PoE+) sind es bis zu 30 W. Am Endgerät stehen über einen normgerechten Kabelkanal bis zu 12,95 beziehungsweise 25,5 W zur Verfügung. Ein Teil der Energie geht auf dem Kabelweg verloren.
+
+IEEE 802.3bt (PoE++) ist für einen höheren Leistungsbedarf vorgesehen. Die drei oben genannten Geräte unterstützen diesen Standard nicht. Prüfe deshalb bei Kameras mit Schwenk- und Neigefunktion, integrierter Beleuchtung oder zusätzlichen Verbrauchern die genauen Anforderungen.
+
+**So rechnest du für mehrere Kameras:** Angenommen, drei Geräte benötigen auf der Stromquellenseite jeweils bis zu 15,4 W. Zusammen sind das 46,2 W. Bei vier Geräten wären es 61,6 W. Das liegt rechnerisch unter 63 oder 65 W, lässt jedoch kaum Spielraum. Acht Geräte mit jeweils 15,4 W würden bereits 123,2 W beanspruchen.
+
+Das sind Rechenbeispiele, keine gemessenen Kamerawerte. Orientiere dich am maximalen Bedarf laut Kamerahersteller, an der PoE-Leistungsklasse und gegebenenfalls an der Leistungsreservierung des Switches. Berücksichtige auch den Betrieb mit Nachtsicht oder Zusatzbeleuchtung. Plane eine Reserve ein, statt das Budget vollständig auszureizen.
+
+### Aktives PoE oder passives PoE?
+
+Ein normgerechtes aktives PoE-Gerät prüft, ob der angeschlossene Empfänger PoE unterstützt, bevor es die Versorgung freigibt. Passive Systeme können dagegen Spannung ohne eine solche Aushandlung anlegen. Ein vermeintlich passender passiver Adapter kann deshalb ungeeignet sein oder ein Gerät beschädigen.
+
+Verwende für Kameras, die IEEE 802.3af oder 802.3at benötigen, einen kompatiblen aktiven Injektor oder Switch. Die Anschlussform und eine ähnliche Spannungsangabe reichen als Nachweis nicht aus. [Reolink erläutert die Anforderungen seiner PoE-Kameras nach Modell.](https://support.reolink.com/de/articles/900000592726-Welchen-PoE-Injektor-Switch-kann-ich-f%C3%BCr-Reolink-PoE-Kameras-verwenden/)
+
+## Welches LAN-Kabel ist für PoE geeignet?
+
+Für eine übliche Installation zu Hause ist ein normgerechtes Cat-5e- oder Cat-6-Kabel mit Kupferleitern eine sinnvolle Wahl. Cat 6A ist ebenfalls möglich, sofern das Kabel und die Anschlüsse zur Installation passen. Achte auf die Materialangabe: CCA-Kabel mit kupferbeschichteten Aluminiumleitern sind für eine zuverlässige normgerechte PoE-Installation keine geeignete Alternative.
+
+Die reguläre Ethernet-Verbindung ist üblicherweise auf einen Kabelkanal von bis zu 100 Metern ausgelegt, einschließlich der Anschlusskabel. Bei einem Injektor solltest du nicht davon ausgehen, dass allein durch das Zwischenschalten eine zusätzliche Ethernet-Strecke von weiteren 100 Metern entsteht. Kabellänge, Leitungsqualität, Steckverbindungen und Gerätespezifikationen wirken sich auf die nutzbare Strecke aus.
+
+Manche Switch-Versionen verfügen über einen Extend-Modus. Dieser kann unter bestimmten Bedingungen längere Strecken ermöglichen, reduziert bei den hier dokumentierten Ausführungen aber die Geschwindigkeit der betreffenden Ports auf 10 Mbit/s. Verwende ihn nicht ohne zu prüfen, ob Kamera, Leitung und benötigte Datenrate dafür geeignet sind.
+
+Für Außenbereiche braucht das Kabel eine entsprechende Eignung, etwa gegen UV-Strahlung und Feuchtigkeit; Steckverbindungen müssen ebenfalls geschützt sein. Die hier beschriebenen Stromversorgungsgeräte gehören in einen geeigneten trockenen Innenbereich. Bei Leitungen zwischen Gebäuden oder erhöhtem Überspannungsrisiko ist eine fachgerechte Planung sinnvoll.
+
+Wenn du eine bereits verlegte Leitung auf Verdrahtungsfehler prüfen möchtest, findest du hier eine [Vorstellung des VCELINK GJ468 Netzwerk-Kabeltesters](/empfehlungen/netzwerk/vcelink-gj468-netzwerk-kabeltester/). Ein einfacher Leitungstester ersetzt allerdings weder eine zertifizierte Kabelmessung noch eine PoE-Lastprüfung.
+
+## Was tun, wenn die PoE-Kamera trotzdem nicht funktioniert?
+
+| Beobachtung | Das solltest du prüfen |
+| --- | --- |
+| Kamera bleibt vollständig aus | Netzversorgung des Injektors oder Switches, PoE-Standard und richtigen Ausgang |
+| Kamera startet immer wieder neu | Leistungsbudget, Reservierung pro Port, Kabel und Bedarf bei Nachtbetrieb |
+| Kamera läuft, ist aber nicht in der App erreichbar | Netzwerkverbindung, IP-Adresse, Rechte der App und Einrichtung nach Herstelleranleitung |
+| Eine weitere Kamera fällt nach dem Anschließen aus | Freie PoE-Ports, Gesamtbudget und Priorisierung der Stromversorgung |
+| Bildübertragung stockt über eine lange Strecke | Kabel, Übertragungsrate und gegebenenfalls aktivierten Extend-Modus |
+
+Prüfe die Kamera zunächst mit einem kurzen, geeigneten Netzwerkkabel in der Nähe des Switches. So lassen sich Fehler der langen Leitung von Problemen der Stromversorgung oder Einrichtung unterscheiden. Wenn mehrere Kameras angeschlossen werden, nimm eine nach der anderen in Betrieb und kontrolliere das gemeinsame Leistungsbudget.
+
+Halte die Kamera-Firmware aktuell und verwende ein individuelles, starkes Passwort. Ein funktionierender PoE-Anschluss allein bedeutet nicht, dass jede Form des Fernzugriffs sicher ist. Berücksichtige bei Überwachungskameras außerdem die Privatsphäre anderer Personen und die zulässigen Aufnahmebereiche.
+
+## Häufige Fragen
+
+### Funktioniert eine PoE-Kamera mit einer FRITZ!Box?
+
+Ja, sofern die Kamera und dein Heimnetz miteinander kompatibel sind. Hat die FRITZ!Box keinen PoE-fähigen Anschluss, wird die Kamera über einen passenden PoE-Injektor oder Switch mit Strom versorgt. Ein freier LAN-Port stellt die Verbindung zum Heimnetz her.
+
+### Kann ich eine PoE-Kamera ohne Internet betreiben?
+
+Die Stromversorgung per PoE benötigt keinen Internetanschluss. Lokale Videoübertragung und Aufzeichnung sind möglich, wenn Kamera, Software und gegebenenfalls Netzwerkrekorder einen lokalen Betrieb unterstützen. Cloud-Funktionen und Fernzugriff können eine Internetverbindung benötigen.
+
+### Kann ich auch normale LAN-Geräte an einen aktiven PoE-Switch anschließen?
+
+Bei einem normgerechten aktiven PoE-Switch können kompatible gewöhnliche Ethernet-Geräte auch reine Datenverbindungen nutzen. Bei proprietären oder passiven PoE-Lösungen gilt diese Aussage nicht ohne Prüfung. Richte dich nach den jeweiligen Herstellerangaben.
+
+### Brauche ich einen Netzwerkrekorder?
+
+Nicht zwingend. Manche Kameras zeichnen auf einer Speicherkarte auf oder lassen sich mit einem kompatiblen NAS oder einer Software verwenden. Welche Aufzeichnungsmöglichkeiten bestehen, hängt von der Kamera ab. Ein PoE-Switch speichert selbst keine Videos.
+
+## Fazit: Den vorhandenen Router behalten und gezielt ergänzen
+
+Für nur eine kompatible Kamera reicht in der Regel ein geeigneter PoE-Injektor. Wenn du bereits mehrere Kameras planst, erleichtert ein PoE-Switch die zentrale Versorgung. Wähle die Größe nach dem tatsächlichen Bedarf an Anschlüssen und Strom, nicht allein nach der Modellnummer oder mehr Ports.
+
+Hast du bereits eine passende Stromquelle, etwa einen PoE-Netzwerkrekorder, musst du nicht zusätzlich einen Injektor oder Switch anschaffen. Prüfe zuerst deine vorhandene Technik.
+
+Die Geräteauswahl in diesem Ratgeber basiert auf Herstellerunterlagen und einer redaktionellen Einordnung. Es wurde kein eigener praktischer Produkttest durchgeführt.
+
+## Technische Quellen und weiterführende Informationen
+
+- [TP-Link TL-POE160S: Produktdaten der V1](https://www.tp-link.com/de/business-networking/accessory/tl-poe160s/v1/)
+- [TP-Link TL-SG1005P: V6-Datenblatt (PDF)](https://static.tp-link.com/upload/product-overview/2026/202606/20260612/TL-SG1005P%28UN%296.0_datasheet.pdf)
+- [TP-Link TL-SG1005P: ältere V1 mit IEEE 802.3af](https://www.tp-link.com/de/business-networking/unmanaged-switch/tl-sg1005p/v1/)
+- [TP-Link TL-SG1210P: V4-Datenblatt und Versionsauswahl](https://www.tp-link.com/de/support/download/tl-sg1210p/v4/)
+- [Reolink: Netzwerkverbindung von Kameras und Rekordern](https://support.reolink.com/de/articles/900000665743-Reolink-Produkte-mit-Netzwerk-oder-Internet-verbinden/)
+- [Cisco: Leistung an der PoE-Stromquelle und am Endgerät (PDF, Englisch)](https://www.cisco.com/c/en/us/products/collateral/networking/industrial-switches/poe-ind-data-control-single-cable-so.pdf)
+- [Fluke Networks: Gleichstromwiderstand, verkupferte Aluminiumleiter und PoE](https://de.flukenetworks.com/content/white-paper-dc-resistance-unbalance-testing-easy-low-cost-insurance-your-poe-systems)
+- [INSTAR: Grundlagen und Anschlussmöglichkeiten für PoE-Kameras](https://wiki.instar.com/de/Schnell_Installation/Power_over_Ethernet/)
+
+Stand der redaktionellen Recherche: 16. Dezember 2026.
