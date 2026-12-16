@@ -1,0 +1,19 @@
+---
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  sections: MarkdownHeading[];
+}
+const { sections } = Astro.props;
+---
+
+<nav aria-label="Schnell zum Punkt" data-product-toc>
+  <ul class="space-y-2 text-sm text-neutral-700 [overflow-wrap:anywhere]">
+    {sections.map(({ slug, text, depth }) => (
+      <li class:list={[depth === 3 && "pl-4"]}>
+        <a href={`#${slug}`} class="block hover:underline">{text}</a>
+      </li>
+    ))}
+    <li><a href="#top" class="hover:underline">Nach oben</a></li>
+  </ul>
+</nav>
