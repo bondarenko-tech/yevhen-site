@@ -1,0 +1,120 @@
+---
+title: "PC auf 2,5 Gigabit LAN aufrüsten – mit der TP-Link TX201"
+link: "/empfehlungen/netzwerk/tp-link-tx201-2-5-gigabit-netzwerkkarte/"
+kategorie: "netzwerk"
+typ: "sonstiges"
+brand: "TP-Link"
+sku: "B0BG685PKM"
+mpn: "TX201"
+image: "/images/tp-link-tx201-2-5-gigabit-netzwerkkarte/cover.webp"
+imageAi: true
+imageAlt: "TP-Link TX201 auf einer blauen Arbeitsmatte mit silbernem Slotblech, schwarzer Abdeckung und kurzen goldenen PCIe-Kontakten."
+teaser: "Der Router hat nur Gigabit, der Netzwerkspeicher kann schon mehr. Ob du für schnellere Backups wirklich einen neuen Router brauchst, hängt davon ab, wo die beiden LAN-Kabel stecken."
+description: "Mit der TP-Link TX201 den PC auf 2,5 Gbit/s aufrüsten. Prüfe PCIe-Steckplatz, Treiber und Switch und finde heraus, was beim Kopieren aufs NAS bremst."
+linkExtern: "https://link.amazon/B0ikVqQrG"
+featured: false
+familyFriendly: true
+tags: ["TP-Link TX201", "2,5 Gigabit Ethernet", "PCIe-Netzwerkkarte", "NAS", "Heimnetz"]
+specs:
+  - "Ein RJ45-Anschluss für 2.5GBASE-T mit automatischer Geschwindigkeitsaushandlung"
+  - "Unterstützte Datenraten von 10, 100, 1.000 und 2.500 Mbit/s"
+  - "Drei Link-/Aktivitätsanzeigen für 2,5 Gbit/s, 1 Gbit/s und gemeinsam für 100 oder 10 Mbit/s"
+kurzfakten:
+  - label: "Einbau"
+    value: "Interne PCIe-Karte für Desktop-PCs mit Standard- und Low-Profile-Slotblech"
+  - label: "Verkabelung"
+    value: "Geeignete Cat-5e-Verkabelung reicht für 2,5 Gbit/s aus."
+  - label: "Vor dem Kauf"
+    value: "Freien Steckplatz, Hardwareversion und Geschwindigkeit der Gegenstelle prüfen."
+datum: "2026-12-25"
+datePublished: "2026-12-25"
+dateModified: "2026-12-25"
+---
+
+## Wann bringt die TX201 beim Kopieren wirklich mehr Tempo?
+
+Du ziehst einen Ordner mit Urlaubsfilmen auf deinen Netzwerkspeicher. Bei einer großen Videodatei bleibt die Anzeige im Windows-Explorer bei ungefähr 110 MB/s stehen. Dein NAS hat schon einen 2,5-Gigabit-Anschluss. Ist jetzt der PC an der Reihe?
+
+**Wenn auf dem Weg zum NAS nur noch der PC auf Gigabit begrenzt ist, lohnt sich ein Blick auf die TP-Link TX201.** Die interne Netzwerkkarte gibt einem Desktop-PC einen zusätzlichen LAN-Anschluss mit bis zu 2,5 Gbit/s. Eine wichtige Frage kannst du schon beantworten, bevor du den Rechner öffnest. Wo steckt das andere Ende des Kabels, das vom PC kommt?
+
+### Zwei Kabel am Switch können einen Routertausch ersparen
+
+Stell dir vor, im Arbeitszimmer steht ein Switch mit mehreren 2,5-Gigabit-Ports. Der PC und das NAS sind jeweils direkt daran angeschlossen. Ein drittes Kabel führt vom Switch zum Gigabit-Router im Flur. Befinden sich PC und NAS im selben lokalen Netz, leitet der Switch die Daten zwischen diesen beiden Geräten direkt weiter. Die langsamere Verbindung zum Router darf bleiben.
+
+Steckt dagegen der PC am Gigabit-Router und nur das NAS am schnellen Switch, müssen die Dateien über die Gigabit-Verbindung zwischen beiden Geräten. In diesem Fall hilft es, den PC ebenfalls an den schnellen Switch anzuschließen. Hat der Rechner bereits einen passenden Anschluss, sparst du dir sogar die neue Karte.
+
+| So ist dein Heimnetz aufgebaut | Was sich zuerst lohnt |
+| --- | --- |
+| PC mit 1 Gbit/s, Switch und NAS mit 2,5 Gbit/s | PCIe-Steckplatz prüfen und gegebenenfalls den PC aufrüsten |
+| PC und NAS mit 2,5 Gbit/s an einem Gigabit-Switch | Beide an geeignete schnellere Ports anschließen |
+| NAS mit nur einem Gigabit-Port | Für die Übertragung zu diesem NAS bleibt der Anschluss am Speicher die Grenze |
+| Router mit einem einzigen schnellen Port | Prüfen, ob der Port als LAN nutzbar ist und wo das zweite Gerät angeschlossen wird |
+| Notebook ohne internen Erweiterungsplatz | Einen geeigneten USB-Netzwerkadapter prüfen |
+
+Für zwei schnelle Endgeräte brauchst du am Switch zwei entsprechend schnelle Kupferports. Ein Beispiel ist der [TP-Link TL-SG105-M2 mit fünf 2,5-Gigabit-Ports](/empfehlungen/netzwerk/tp-link-tl-sg105-m2/). Beim [UGREEN 2.5G LAN Switch](/empfehlungen/netzwerk/ugreen-2-5g-lan-switch-5x2-5g-10g-sfp/) verwendest du für die TX201 eine der RJ45-Buchsen. Der zusätzliche SFP+-Schacht nimmt den Stecker deines gewöhnlichen LAN-Kabels nicht direkt auf.
+
+## Was bedeuten 2,5 Gbit/s in Minuten?
+
+Bei Netzwerkanschlüssen steht das kleine b für Bit. Beim Kopieren siehst du meist ein großes B für Byte. Acht Bit ergeben ein Byte. Aus einem Gigabit pro Sekunde werden rechnerisch 125 Megabyte pro Sekunde, aus 2,5 Gigabit werden 312,5 Megabyte pro Sekunde.
+
+Für eine einzelne Datei von **60 GB** ergibt sich bei dezimalen Einheiten folgende Rechnung.
+
+| Verbindung | Rechnerische Obergrenze | Kürzeste rechnerische Dauer |
+| --- | --- | --- |
+| 1 Gbit/s | 125 MB/s | 8 Minuten |
+| 2,5 Gbit/s | 312,5 MB/s | 3 Minuten 12 Sekunden |
+
+Das sind Idealwerte ohne Protokollaufwand. Die 110 MB/s aus dem Eingangsbeispiel liegen bereits nahe an der Grenze einer Gigabit-Verbindung. Allein an dieser Zahl erkennst du aber noch nicht, welches Gerät bremst.
+
+Kann dein NAS beispielsweise dauerhaft nur 90 MB/s schreiben, dauert das Speichern von 60 GB auch mit schnellerem LAN mindestens rund elf Minuten. In der Gegenrichtung kann das Ergebnis anders aussehen, weil der Speicher dann liest. Bei vielen kleinen Dateien kommen zahlreiche einzelne Dateizugriffe hinzu. Wer hauptsächlich große Videos bearbeitet, profitiert deshalb unter Umständen deutlicher als jemand, der kleine Textdokumente abgleicht.
+
+### Und wie schnell wird das Internet?
+
+Ein Internetanschluss mit 250 Mbit/s bleibt bei 250 Mbit/s, auch wenn Windows für die Verbindung zum Switch 2,5 Gbit/s meldet. Bei einem Tarif über einem Gigabit müssen außerdem der Anbieteranschluss, der Router und der Weg vom Router zum PC das höhere Tempo unterstützen. Prüfe dabei die Bezeichnung der Buchsen. Ein schneller WAN-Port kann bereits für die Verbindung zum Modem belegt sein.
+
+Für einen einzelnen Videostream oder die Hoffnung auf einen niedrigeren Ping würde ich einen funktionierenden Gigabit-Anschluss behalten. Ein schnellerer LAN-Port verkürzt den Weg zum Spieleserver nicht.
+
+## Passt die PCIe-Netzwerkkarte in deinen PC?
+
+Schau vor der Bestellung ins Mainboard-Handbuch und anschließend ins Gehäuse. Ein auf dem Papier freier Steckplatz kann unter dem Kühler einer breiten Grafikkarte liegen. Bei manchen Mainboards teilen sich Steckplätze außerdem Ressourcen mit einem M.2-Anschluss. Die Belegungstabelle im Handbuch zeigt, ob der vorgesehene Platz bei deiner Ausstattung aktiv ist.
+
+**Bei der Steckplatzbreite weichen die Herstellerangaben voneinander ab.** Die [deutsche TX201-Produktseite](https://www.tp-link.com/de/home-networking/adapter/tx201/) nennt PCI Express 2.1 x1. Das [Datenblatt TX201 UN V1.0](https://static.tp-link.com/upload/product-overview/2022/202210/20221019/TX201%28UN%29_1.0%20Datasheet.pdf) führt auf der Spezifikationsseite x4 auf. Die Installationsanleitung spricht allgemein von einem freien PCIe-Steckplatz.
+
+Wenn du ausschließlich einen kurzen x1-Steckplatz frei hast, lass dir vor dem Kauf die Ausführung der angebotenen Karte bestätigen. Aus den unterschiedlichen Angaben lässt sich keine eindeutige Zuordnung zu zwei verschiedenen Karten ableiten. Bei einem längeren Steckplatz prüfst du im Mainboard-Handbuch, ob du ihn für die Erweiterungskarte nutzen kannst. Ein herkömmlicher PCI-Steckplatz ohne das „e“ ist ungeeignet.
+
+### Was bringt das kurze Slotblech?
+
+Bei einem flachen Büro-PC kann das normale Metallblech an der Rückseite zu hoch sein. TP-Link liefert für die TX201 auch eine Low-Profile-Halterung mit. Sie ersetzt das lange Blech. Die Platine selbst bleibt gleich groß. Du brauchst weiterhin eine passende Gehäuseöffnung und genügend Platz im Inneren.
+
+Bei einem Mini-PC ohne Erweiterungsplatz oder einem Laptop ist der [UGREEN USB-C-Ethernet-Adapter mit 2,5 Gbit/s](/empfehlungen/netzwerk/ugreen-usb-c-ethernet-adapter-2-5g/) eine mögliche Alternative. Prüfe dafür die Datenrate des USB-Anschlusses. Die Form der Buchse allein reicht als Anhaltspunkt nicht aus.
+
+## Welche Treiber passen zur Hardwareversion?
+
+TP-Link trennt die deutschen Downloads für [TX201 V1](https://www.tp-link.com/de/support/download/tx201/v1/) und [TX201 V1.60](https://www.tp-link.com/de/support/download/tx201/v1.60/). Vergleiche die Versionsangabe auf dem Etikett mit der Auswahl auf der Downloadseite. Lade das passende Paket möglichst vor dem Umbau herunter. So hast du es auch dann zur Hand, wenn Windows die Karte zunächst nicht erkennt.
+
+- **Windows 11 und 10** sind bei beiden Versionen aufgeführt. Für V1 gibt es unter anderem ein separates Windows-Paket mit der Kennung 20250702.
+- **Ältere Windows-Versionen und Windows Server** stehen bei einzelnen Treiberpaketen. Prüfe die genaue Liste am Download, insbesondere bei Server-Installationen. Ein verfügbarer Treiber sagt nichts über den laufenden Sicherheits-Support des Betriebssystems aus.
+- **Linux** führt TP-Link ebenfalls auf. Die angebotenen Linux-Pakete nennen Kernel bis 5.17. Bei einem neueren Kernel solltest du zuerst klären, ob deine Distribution die Karte bereits unterstützt. Die Angabe zum Download allein entscheidet das nicht.
+
+Eine pauschale Zusage für macOS oder den Einbau in ein beliebiges NAS lässt sich daraus nicht ableiten. Für das hier beschriebene Heimnetz sitzt die TX201 im PC. Das NAS nutzt seinen eigenen Netzwerkanschluss.
+
+## Einbau und erste Verbindung
+
+1. Fahre den PC herunter, ziehe das Netzkabel ab und öffne das Gehäuse nach dessen Anleitung. Wechsle bei Bedarf die Halterung an der Karte.
+2. Entferne das passende Abdeckblech am Gehäuse. Setze die Karte vorsichtig in den freien PCIe-Steckplatz ein und befestige das Slotblech am Gehäuse.
+3. Schließe das Gehäuse, verbinde den Rechner wieder mit dem Stromnetz und starte ihn. Stecke das LAN-Kabel **in die neue Buchse am Slotblech**. Die bisherige Buchse am Mainboard sieht fast genauso aus.
+4. Installiere bei Bedarf den passenden Treiber. Prüfe im Windows-Geräte-Manager unter „Netzwerkadapter“, ob die Karte ohne Warnsymbol erscheint.
+
+Die [Schnellinstallation von TP-Link](https://static.tp-link.com/upload/manual/2022/202210/20221019/7106509827_TX201%28UN%291.0__QIG_V1.pdf) zeigt den Einbau und die Anzeigen am Anschluss. Für den ersten Versuch kannst du ein vorhandenes, intaktes Cat-5e-Kabel verwenden. Ein Austausch der gesamten Hausverkabelung ist dafür normalerweise unnötig.
+
+## Windows zeigt nur 1 Gbit/s an – wo liegt der Fehler?
+
+Öffne mit der Tastenkombination Windows + R das Fenster „Ausführen“, gib `ncpa.cpl` ein und öffne per Doppelklick den Status der aktiven Ethernet-Verbindung. Die angezeigte Geschwindigkeit gilt nur zwischen dieser Karte und dem nächsten Gerät. Sie verrät dir noch nichts über die zweite Verbindung vom Switch zum NAS.
+
+- **Nur 1 Gbit/s ausgehandelt?** Kontrolliere zuerst den tatsächlich benutzten Port und lasse die automatische Aushandlung aktiviert. Verbinde die TX201 probeweise mit einem kurzen, intakten Kabel direkt mit einem bekannten 2,5-Gigabit-Port. Umgehe dabei Wanddosen und Zwischenstücke.
+- **Am PC stehen 2,5 Gbit/s, die Kopie bleibt langsam?** Prüfe zusätzlich den Port am NAS und dessen Verbindungsstatus. Vergleiche Lese- und Schreibrichtung mit derselben großen Datei.
+- **Die Verbindung schwankt?** Prüfe die Teilstrecken einzeln. Ändere jeweils nur eine Sache, damit du einen Kabelwechsel von einem Portwechsel unterscheiden kannst.
+
+Für die Kaufentscheidung zählt am Ende der Vorgang, auf den du wirklich wartest. Stoppe vor dem Umbau die Zeit für eine typische Kopie und wiederhole sie anschließend unter vergleichbaren Bedingungen. Wenn der PC bisher das einzige Gigabit-Gerät auf dieser Strecke war und der Speicher genug Reserven hat, ist die TX201 eine gezielte Aufrüstung.
+
+Die Einordnung beruht auf den verlinkten Herstellerunterlagen und Rechenbeispielen. Ein eigener Praxistest wurde nicht durchgeführt.
