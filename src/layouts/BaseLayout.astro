@@ -11,6 +11,7 @@ import type { CollectionEntry } from "astro:content";
 import { fallbackImage, resolveDisplayImage, resolveSocialPreview, socialImageMetadata, type EditorialImage } from "../lib/images/editorial-images";
 import type { ResolvedEditorialDates } from "../lib/utils/editorialDates";
 import { legacySocialImageAlt, resolveSeoFields } from "../lib/seo/fields.mjs";
+import { visibleFaq } from "../lib/seo/visible-faq.mjs";
 
 interface LayoutProps {
   title?: string;
@@ -22,6 +23,7 @@ interface LayoutProps {
   breadcrumb?: { name: string; url: string }[];
   jsonLd?: Record<string, any>[];
   produkt?: CollectionEntry<"produkte">;
+  faq?: { q: string; a: string }[];
   editorialDates?: ResolvedEditorialDates;
 }
 
@@ -37,6 +39,7 @@ const {
   breadcrumb = [],
   jsonLd = [],
   produkt,
+  faq: candidates = produkt?.data.faq,
   editorialDates,
 } = Astro.props as LayoutProps;
 
@@ -107,7 +110,8 @@ if (breadcrumb.length) {
   });
 }
 
-const faq = (produkt?.data as any)?.faq;
+const rendered = candidates?.length ? await Astro.slots.render("default") : undefined;
+const faq = rendered && candidates ? visibleFaq(rendered, candidates) : [];
 
 if (Array.isArray(faq) && faq.length > 0) {
   graph.push({
@@ -163,7 +167,7 @@ const jsonLdGraph = {
     <Header />
 
     <main id="main-content" tabindex="-1">
-      <slot />
+      {rendered === undefined ? <slot /> : <Fragment set:html={rendered} />}
     </main>
 
     <Footer />

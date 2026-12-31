@@ -69,24 +69,6 @@ const articleJsonLd = buildArticleSchema({
   ...editorialDates,
 });
 
-const faq = (current as any).faq;
-
-const faqJsonLd =
-  Array.isArray(faq) && faq.length > 0
-    ? {
-        "@type": "FAQPage",
-        "@id": `${canonical}#faq`,
-        mainEntity: faq.map((q: { q: string; a: string }) => ({
-          "@type": "Question",
-          name: q.q,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: q.a,
-          },
-        })),
-      }
-    : null;
-
 const relatedLists = [
   ...(related.length ? [recommendationItemList(canonical, "related-comparisons", "Vergleiche zum Thema", related)] : []),
   ...(products.length ? [recommendationItemList(canonical, "related-products", "Geräte zum Thema", products)] : []),
@@ -101,9 +83,9 @@ const relatedLists = [
   coverImage={current.image}
   editorialDates={editorialDates}
   breadcrumb={breadcrumb}
+  faq={current.faq}
   jsonLd={[
     articleJsonLd,
-    ...(faqJsonLd ? [faqJsonLd] : []),
     ...relatedLists,
   ]}
 >

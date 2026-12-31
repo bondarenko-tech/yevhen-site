@@ -80,36 +80,6 @@ const breadcrumb = [
 
 /* ───────── Schema ───────── */
 
-const faqJsonLd =
-
-  current.faq?.length
-
-    ? {
-
-        "@type": "FAQPage",
-
-        mainEntity: current.faq.map((q: { q: string; a: string }) => ({
-
-          "@type": "Question",
-
-          name: q.q,
-
-          acceptedAnswer: {
-
-            "@type": "Answer",
-
-            text: q.a,
-
-          },
-
-        })),
-
-      }
-
-    : null;
-
-
-
 const relatedLists = [
   ...(relatedProducts.length ? [recommendationItemList(canonical, "related-products", "Geräte zum Thema", relatedProducts)] : []),
   ...(relatedVergleiche.length ? [recommendationItemList(canonical, "related-comparisons", "Vergleiche zum Thema", relatedVergleiche)] : []),
@@ -129,8 +99,8 @@ const editorialDates = resolveEditorialDates(current);
   coverImage={current.image}
   editorialDates={editorialDates}
   breadcrumb={breadcrumb}
+  faq={current.faq}
   jsonLd={[
-    ...(faqJsonLd ? [faqJsonLd] : []),
     ...relatedLists,
   ]}
 >
