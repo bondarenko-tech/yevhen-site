@@ -3,7 +3,7 @@ title: "WLAN Probleme lösen – Ursachen finden und Verbindung stabilisieren"
 description: "WLAN langsam oder ständig unterbrochen? Prüfe mit einfachen LAN- und WLAN-Tests, ob Internetanschluss, Funkempfang oder ein einzelnes Gerät die Ursache ist."
 kategorie: "netzwerk"
 datum: "2026-03-07"
-dateModified: "2026-11-11"
+dateModified: "2026-12-31"
 link: "/verstehen/wlan-probleme-loesen/"
 faq:
   - q: "Warum ist mein WLAN plötzlich langsam?"
@@ -19,6 +19,7 @@ faq:
 Das Video bleibt stehen, im Schlafzimmer bricht die Verbindung ab oder der Laptop ist plötzlich langsam? Dafür musst du nicht sofort einen neuen Router kaufen. Zuerst solltest du herausfinden, **ob das Internet selbst, dein WLAN oder nur ein einzelnes Gerät Probleme macht**.
 
 ## WLAN funktioniert nicht? Finde zuerst den Fehler
+
 | Problem | Das prüfst du zuerst | Mögliche Lösung |
 | --- | --- | --- |
 | Internet auf allen Geräten langsam | Geschwindigkeit per LAN testen | Anschluss oder Router prüfen |
@@ -33,11 +34,11 @@ Das Video bleibt stehen, im Schlafzimmer bricht die Verbindung ab oder der Lapto
 ## Schritt 1: Ist das Internet langsam oder nur das WLAN?
 Mit diesem einfachen Vergleich sparst du dir oft einen unnötigen Kauf. Für aussagekräftige Ergebnisse sollten während der Messung keine großen Downloads laufen:
 
-1. Starte den Router bei einem einmaligen Problem kontrolliert neu und warte, bis die Verbindung wieder steht.
+1. Prüfe bei einem akuten Ausfall zunächst die Statusanzeige und, wenn möglich, das Ereignisprotokoll des Routers. Notiere auftretende Fehler. Bei einem einmaligen Problem kann anschließend ein kontrollierter Neustart helfen.
 
-2. Teste die Geschwindigkeit möglichst **mit einem LAN-Kabel direkt am Router**. Nutze dafür ein Gerät mit ausreichend schnellem Netzwerkanschluss.
+2. Teste die Geschwindigkeit möglichst **mit einem LAN-Kabel direkt am Router**. Nutze ein Gerät mit ausreichend schnellem Netzwerkanschluss und schalte dessen WLAN für die LAN-Messung aus.
 
-3. Wiederhole den Test per WLAN direkt neben dem Router.
+3. Trenne das LAN-Kabel und wiederhole den Test mit demselben Gerät und Messdienst per WLAN direkt neben dem Router, sofern das Gerät beide Verbindungsarten unterstützt.
 
 4. Teste anschließend am Ort, an dem die Probleme auftreten.
 
@@ -49,7 +50,9 @@ Mit diesem einfachen Vergleich sparst du dir oft einen unnötigen Kauf. Für aus
 
 **WLAN nur in entfernten Zimmern langsam?** Dann ist die Funkabdeckung wahrscheinlich das Problem. Ein Repeater, Mesh oder ein per Kabel angeschlossener Access Point kann helfen.
 
-Hinweis: Ein Speedtest ist nur eine Momentaufnahme. Mehrere Messungen sind aussagekräftiger als ein einzelnes Ergebnis. Prüfe bei auffälligen Ergebnissen außerdem, ob ein VPN aktiv ist oder andere Geräte gleichzeitig Daten übertragen.
+Hinweis: Ein Speedtest ist nur eine Momentaufnahme. Mehrere Messungen sind aussagekräftiger. Prüfe bei auffälligen Ergebnissen außerdem, ob ein VPN aktiv ist oder andere Geräte gleichzeitig Daten übertragen. Auf dem Smartphone sollte der Test tatsächlich über WLAN und nicht über Mobilfunk laufen.
+
+Für eine genauere Überprüfung des Internetanschlusses gibt es die kostenfreie [Breitbandmessung der Bundesnetzagentur](https://www.bundesnetzagentur.de/DE/Vportal/TK/InternetTelefon/Breitbandmessung/artikel.html). Das dort beschriebene Nachweisverfahren hat besondere Messvorgaben; die WLAN-Vergleiche in diesem Ratgeber dienen hingegen der Fehlersuche im Heimnetz.
 
 ## Schritt 2: WLAN-Signal verbessern, ohne etwas zu kaufen
 Der Standort beeinflusst die Funkverbindung stark. Ideal ist ein möglichst freier, erhöhter Platz in der Nähe der Räume, in denen du WLAN brauchst.
@@ -62,9 +65,10 @@ Der Standort beeinflusst die Funkverbindung stark. Ideal ist ein möglichst frei
 
 - Falls der Internetanschluss den Standort vorgibt, kann ein zusätzliches Gerät an besserer Position sinnvoller sein als ein neuer Router.
 
-Prüfe zuerst, ob ein besserer Standort möglich ist. Wenn du zusätzliche Hardware brauchst, hilft die Anleitung [WLAN-Repeater richtig platzieren](/ratgeber/wlan-repeater-richtig-platzieren/).
+Prüfe zuerst, ob ein besserer Standort möglich ist. Bei massiven Wänden und Decken hilft der Ratgeber [WLAN im Altbau verbessern](/verstehen/wlan-im-altbau/). Wenn du zusätzliche Hardware brauchst, findest du Hinweise in der Anleitung [WLAN-Repeater richtig platzieren](/ratgeber/wlan-repeater-richtig-platzieren/).
 
 ## Schritt 3: 2,4 GHz oder 5 GHz – welches Band ist besser?
+
 | WLAN-Band | Vorteil | Einschränkung |
 | --- | --- | --- |
 | 2,4 GHz | Häufig bessere Reichweite durch Wände | Oft stärker ausgelastet und langsamer |
@@ -88,13 +92,14 @@ Wenn das WLAN regelmäßig ausfällt, gehe in dieser Reihenfolge vor:
 
 5. **Funkkanal überlastet?** Probiere die automatische Kanalwahl. Eine manuelle Einstellung lohnt sich nur, wenn du eine konkrete Störung erkennst.
 
-6. **WLAN verbunden, aber kein Internet?** Kontrolliere die Internetverbindung des Routers. Dann hilft ein Repeater nicht.
+6. **WLAN verbunden, aber kein Internet?** Prüfe zuerst, ob andere Geräte im selben Heimnetz ebenfalls betroffen sind. Falls ja, kontrolliere den Internetstatus des Routers. Bei einer Störung des Anschlusses hilft ein Repeater nicht.
 
 Wenn du Smart-Home-Geräte nutzt, beachte: Manche unterstützen nur 2,4 GHz oder bestimmte Verschlüsselungsarten. Änderungen am WLAN-Namen oder Passwort können dazu führen, dass sie neu verbunden werden müssen.
 
-Tipp: Notiere, wann die Verbindung abbricht und ob andere Geräte zur gleichen Zeit betroffen sind. Das hilft bei der weiteren Fehlersuche.
+Tipp: Notiere, wann die Verbindung abbricht und ob andere Geräte zur gleichen Zeit betroffen sind. Schau auch ins Ereignisprotokoll deines Routers. Bei manchen 5-GHz-Funkkanälen kann eine vorgeschriebene Radarprüfung oder ein Kanalwechsel WLAN kurzzeitig unterbrechen; die konkrete Meldung im Router hilft, diese Ursache von einem Ausfall der Internetleitung zu unterscheiden.
 
 ## Schritt 5: Repeater, Mesh, Powerline oder LAN – was passt?
+
 | Lösung | Sinnvoll bei | Darauf musst du achten |
 | --- | --- | --- |
 | WLAN-Repeater | Einem schlecht versorgten Raum | Repeater nicht erst im Funkloch platzieren |
@@ -109,12 +114,12 @@ Ein Repeater nimmt das WLAN-Signal auf und gibt es weiter. Das ist praktisch, we
 [WLAN-Repeater richtig platzieren](/ratgeber/wlan-repeater-richtig-platzieren/)
 
 ### Wann Mesh sinnvoll ist
-Mehrere Mesh-Stationen arbeiten als gemeinsames WLAN-System. Das kann die Abdeckung und den Wechsel zwischen den Zugangspunkten erleichtern. **Mesh ist aber keine Garantie für hohe Geschwindigkeit:** Wenn die Stationen untereinander schlechten Empfang haben, bleibt auch das Internet am entfernten Standort langsam. Eine LAN-Verbindung zwischen den Stationen ist häufig die beste Lösung.
+Mehrere Mesh-Stationen arbeiten als gemeinsames WLAN-System. Das kann die Abdeckung und den Wechsel zwischen den Zugangspunkten erleichtern. **Mesh ist aber keine Garantie für hohe Geschwindigkeit:** Wenn die Stationen untereinander schlechten Empfang haben, bleibt auch das Internet am entfernten Standort langsam. Eine LAN-Verbindung zwischen den Stationen ist häufig die beste Lösung, sofern das System diese Betriebsart unterstützt. Wie die Stationen zusammenarbeiten, erklärt [Mesh-WLAN verstehen](/verstehen/mesh-wlan-wie-funktioniert/).
 
 ### Wann Powerline helfen kann
 Powerline nutzt vorhandene Stromleitungen zur Datenübertragung. Ob es gut funktioniert, hängt unter anderem von Leitungswegen, Sicherungskreisen und elektrischen Störquellen ab. Gerade im Altbau ist das Ergebnis nicht vorhersehbar. Deshalb möglichst unter realen Bedingungen ausprobieren.
 
-Vergleiche vor dem Kauf, ob sich stattdessen ein LAN-Kabel oder ein Access Point einsetzen lässt.
+Vergleiche vor dem Kauf, ob sich stattdessen ein LAN-Kabel oder ein Access Point einsetzen lässt. Die Unterschiede erklärt [Powerline oder Mesh](/vergleiche/powerline-oder-mesh-wlan/).
 
 ### Warum LAN oft die zuverlässigste Wahl ist
 Für einen festen Arbeitsplatz, Gaming-PC oder Smart-TV ist ein Netzwerkkabel häufig stabiler als eine zusätzliche Funkstrecke. Mit einem Access Point am Kabel lässt sich zugleich ein entferntes Zimmer mit gutem WLAN versorgen.
@@ -140,19 +145,19 @@ Für einen festen Arbeitsplatz, Gaming-PC oder Smart-TV ist ein Netzwerkkabel h�
 - **Router-Updates ignorieren:** Sicherheit und Stabilität hängen auch von gepflegter Software ab.
 
 ## Netzwerkgeräte: Nur kaufen, wenn die Ursache feststeht
-Diese Produkte aus dem Netzwerkbereich können je nach Ursache interessant sein. Die Auswahl ist **keine Kaufempfehlung ohne vorherige Diagnose**:
+Diese Geräte aus dem Netzwerkbereich veranschaulichen die möglichen Lösungen. Wähle erst nach der Diagnose und prüfe die Kompatibilität mit deiner vorhandenen Technik:
 
-- TP-Link RE700X – Wi-Fi-6-Repeater: wenn ein zusätzlicher WLAN-Punkt benötigt wird.
+- [TP-Link RE700X](/empfehlungen/netzwerk/tp-link-re700x-wifi-6-repeater-ax3000/) – Wi-Fi-6-Repeater für 2,4 und 5 GHz; unterstützt auch den Betrieb als Access Point über LAN.
 
-- TP-Link TL-WA850RE: einfacher Repeater für grundlegende Anforderungen.
+- [TP-Link TL-WA850RE](/empfehlungen/netzwerk/tp-link-tl-wa850re/) – einfacher 2,4-GHz-Repeater für grundlegende Anforderungen; kein Ersatz für ein schnelles 5-GHz-Funknetz.
 
-- TP-Link Archer AXE75: Router-Option, wenn ein Gerätewechsel tatsächlich sinnvoll ist.
+- [TP-Link Archer AXE75](/empfehlungen/netzwerk/tp-link-archer-axe75/) – WLAN-Router mit Wi-Fi 6E für geeignete Anschlüsse und Geräte; bei einem DSL-Anschluss ist ein separates geeignetes Modem erforderlich.
 
-- TP-Link VX231v: Router-Alternative – Anschlussart und Funktionen vorher prüfen.
+- [TP-Link VX231v](/empfehlungen/netzwerk/tp-link-vx231v/) – Router mit DSL-Modem; Anschlussart, Anbietervorgaben und gegebenenfalls Telefoniefunktionen vor dem Kauf prüfen.
 
-- TP-Link TL-PA4010P Powerline-Kit: mögliche Verbindung über Stromleitungen.
+- [TP-Link TL-PA4010P KIT](/empfehlungen/netzwerk/tp-link-tl-pa4010p-kit-av600-powerline-lan/) – Powerline für eine LAN-Verbindung über die Stromleitungen, ohne eigenen WLAN-Zugangspunkt. Der 100-Mbit/s-LAN-Port begrenzt die Datenrate zusätzlich; die Eignung hängt von der Installation ab.
 
-- TP-Link TL-SG105: wenn mehrere Geräte per LAN angeschlossen werden sollen.
+- [TP-Link TL-SG105](/empfehlungen/netzwerk/tp-link-tl-sg105/) – Gigabit-Switch für zusätzliche LAN-Anschlüsse am bestehenden Netzwerk; verbessert den WLAN-Empfang nicht von selbst.
 
 ## Fazit: Erst messen, dann verbessern
 Schlechtes WLAN bedeutet nicht automatisch, dass dein Router zu alt ist. Prüfe zuerst, **ob die Internetleitung oder die Funkverbindung das Problem verursacht**. Optimiere danach den Standort, kontrolliere Einstellungen und Updates und entscheide erst dann über neue Geräte.
@@ -178,3 +183,13 @@ Mesh kann sinnvoll sein, wenn mehrere Räume oder Etagen versorgt werden sollen.
 - [WLAN-Repeater richtig platzieren](/ratgeber/wlan-repeater-richtig-platzieren/)
 
 - [Weitere Empfehlungen für Netzwerkgeräte](/empfehlungen/netzwerk/)
+
+## Technische Quellen
+
+- [Bundesnetzagentur – Breitbandmessung](https://www.bundesnetzagentur.de/DE/Vportal/TK/InternetTelefon/Breitbandmessung/artikel.html)
+- [Breitbandmessung – Messvorgaben und Fragen zum Festnetz](https://support.breitbandmessung.de/festnetz/fragen-und-antworten)
+- [Telekom – WLAN optimieren](https://www.telekom.de/hilfe/geraete/service/wlan/optimieren)
+- [FRITZ! – Hinweise bei häufigen WLAN-Verbindungsabbrüchen](https://fritz.com/apps/knowledge-base/FRITZ-WLAN-Repeater-DVB-C-int/27_haufige-abbruche-der-wlan-verbindung)
+- Produktinformationen von TP-Link: [RE700X](https://www.tp-link.com/de/home-networking/range-extender/re700x/), [TL-WA850RE](https://www.tp-link.com/de/home-networking/range-extender/tl-wa850re/), [Archer AXE75](https://www.tp-link.com/de/home-networking/wifi-router/archer-axe75/), [VX231v](https://www.tp-link.com/de/home-networking/dsl-modem-router/vx231v/), [TL-PA4010P KIT](https://www.tp-link.com/de/home-networking/powerline/tl-pa4010p-kit/), [TL-SG105](https://www.tp-link.com/de/home-networking/soho-switch/tl-sg105/).
+
+Der Ratgeber beruht auf technischen Grundlagen und Herstellerinformationen. Die Beispiele dienen der Veranschaulichung; es handelt sich nicht um eigene Produkttests.

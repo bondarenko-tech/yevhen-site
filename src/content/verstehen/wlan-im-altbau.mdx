@@ -21,9 +21,9 @@ Hier erfährst du, wie du die Ursache eingrenzt und welche Lösung sich für dei
 ## Schnell zum Punkt
 
 - **Ein einzelner Raum hat schwaches WLAN?** Zuerst Router-Standort prüfen, dann einen sinnvoll platzierten Repeater erwägen.
-- **Mehrere Räume oder Etagen sind betroffen?** Mesh kann helfen; mit Netzwerkkabel zwischen den Stationen ist es besonders zuverlässig.
-- **Dicke Wände blockieren jede Funkverbindung?** Eine LAN-Verbindung ist meist die beste Lösung. Powerline ist eine mögliche Alternative, die man vor Ort testen sollte.
-- **WLAN ist gut, aber das Internet langsam?** Zuerst die Geschwindigkeit direkt am Router oder per LAN prüfen.
+- **Mehrere Räume oder Etagen sind betroffen?** Mesh kann helfen; eine Kabelverbindung zwischen den Stationen vermeidet schwierige Funkstrecken.
+- **Dicke Wände blockieren die Funkverbindung?** Eine LAN-Verbindung ist meist die verlässlichste Lösung. Powerline ist eine mögliche Alternative, die man vor Ort ausprobieren sollte.
+- **WLAN ist gut, aber das Internet langsam?** Prüfe zuerst den Internetanschluss über LAN direkt am Router.
 
 ## Warum ist WLAN im Altbau oft schlecht?
 
@@ -33,19 +33,21 @@ Das Signal wird auf dem Weg vom Router zum Endgerät schwächer. Häufige Ursach
 - mehrere Wände und große Entfernungen zwischen Router und Gerät
 - ein Router im Schrank, hinter Möbeln oder am Rand der Wohnung
 - benachbarte WLAN-Netze und andere Funkstörungen
-- ungeeignete Frequenzbänder oder ältere Endgeräte
+- ungeeignete Frequenzbänder oder Einschränkungen einzelner Endgeräte
 
-**Wichtig:** Nicht jede Altbauwand dämpft WLAN gleich stark. Entscheidend sind Material, Aufbau und der konkrete Grundriss.
+Nicht jede Altbauwand dämpft WLAN gleich stark. Entscheidend sind Material, Aufbau und der konkrete Grundriss.
 
-## Erst prüfen, dann kaufen
+## Erst messen, dann kaufen
 
-1. **Direkt am Router testen:** Funktioniert das Internet dort schnell und stabil?
-2. **Im Problemraum vergleichen:** Sinkt die Geschwindigkeit stark oder bricht die Verbindung ab?
-3. **Router frei aufstellen:** Möglichst erhöht, nicht im geschlossenen Schrank und nach Möglichkeit näher an den genutzten Räumen.
-4. **2,4 und 5 GHz ausprobieren:** 2,4 GHz reicht unter schwierigen Bedingungen oft weiter, bietet aber meist weniger Geschwindigkeit. 5 GHz kann bei gutem Empfang schneller sein.
-5. **Erst danach zusätzliche Geräte auswählen.**
+Mit einem Laptop und einem Smartphone lässt sich häufig bereits eingrenzen, wo das Problem entsteht:
 
-Wenn schon die Verbindung per LAN am Router langsam ist, löst ein Repeater das Problem nicht. Dann sollten Internetanschluss, Router oder Anbieter geprüft werden.
+1. **Internetanschluss prüfen:** Verbinde den Laptop möglichst direkt per LAN-Kabel mit dem Router und deaktiviere am Laptop WLAN. So erhältst du einen Ausgangswert für die Internetgeschwindigkeit.
+2. **WLAN am Router messen:** Prüfe mit demselben WLAN-fähigen Gerät die Verbindung in der Nähe des Routers.
+3. **Im Problemraum vergleichen:** Wiederhole die WLAN-Messung am tatsächlichen Nutzungsort, etwa am Schreibtisch oder Sofa. Teste möglichst mehrmals mit demselben Gerät und Messdienst, während keine größeren Downloads laufen.
+4. **Zwischenstandort prüfen:** Miss auch im Flur oder in einem Raum zwischen Router und Funkloch. Dort könnte später ein Repeater stehen.
+5. **Nach jeder Änderung erneut messen:** Vergleiche nicht nur die Geschwindigkeit, sondern auch, ob die Verbindung beim normalen Gebrauch stabil bleibt.
+
+Ist schon die direkte Verbindung über LAN langsam, hilft ein Repeater allein nicht. Prüfe dann zunächst Anschluss, Router und mögliche Engpässe. Die kostenfreie [Breitbandmessung der Bundesnetzagentur](https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Breitband/Breitbandmessung/start.html) bietet eine Möglichkeit, die Internetleistung zu ermitteln. Die einfachen WLAN-Vergleichsmessungen hier dienen dagegen nur der Fehlersuche im Heimnetz.
 
 Mehr dazu: [WLAN-Probleme lösen](/verstehen/wlan-probleme-loesen/) und [WLAN-Reichweite erhöhen](/verstehen/wlan-reichweite-erhoehen/).
 
@@ -53,25 +55,25 @@ Mehr dazu: [WLAN-Probleme lösen](/verstehen/wlan-probleme-loesen/) und [WLAN-Re
 
 | Lösung | Sinnvoll, wenn … | Grenze |
 |---|---|---|
-| Router besser platzieren | Der Router ungünstig steht | Hilft nicht gegen jede massive Wand |
-| WLAN-Repeater | Ein entfernter Raum noch brauchbaren Empfang hat | Benötigt selbst eine gute Verbindung zum Router |
+| Router besser platzieren | Der Router verdeckt oder ungünstig steht | Hilft nicht gegen jede massive Wand |
+| WLAN-Repeater | Zwischen Router und Problemraum noch brauchbarer Empfang vorhanden ist | Benötigt selbst eine gute Verbindung zum Router |
 | Mesh-WLAN | Mehrere Räume versorgt werden sollen | Funkverbindungen zwischen Stationen können ebenfalls durch Wände leiden |
 | LAN-Kabel mit Access Point | Eine zuverlässige Verbindung wichtig ist | Kabel muss verlegt werden |
-| Powerline | LAN-Verlegung schwierig ist und Funk nicht ausreicht | Ergebnis hängt stark von den Stromleitungen ab |
+| Powerline | LAN-Verlegung schwierig ist und Funk nicht ausreicht | Ergebnis hängt stark von der Elektroinstallation ab |
 
 ## Lösung 1: Router richtig aufstellen
 
-Der Router sollte möglichst frei und sinnvoll zu den wichtigsten Räumen stehen. Vermeide geschlossene Schränke, metallische Hindernisse und eine Aufstellung direkt hinter großen Elektrogeräten.
+Vermeide geschlossene Schränke, metallische Hindernisse und eine Aufstellung direkt hinter großen Elektrogeräten. Stelle den Router möglichst frei und erhöht auf. Eine zentrale Position ist oft gut, aber nicht immer möglich, etwa wenn der Anschluss an einer Außenwand liegt. Schon kleine Standortänderungen können helfen.
 
-Eine zentrale Position ist oft gut, aber nicht immer möglich – etwa wenn der Anschluss an einer Außenwand liegt. Schon kleine Änderungen am Standort können helfen.
+Prüfe bei geeigneten Geräten außerdem die beiden WLAN-Frequenzbänder: 2,4 GHz reicht unter schwierigen Bedingungen häufig weiter, während 5 GHz bei gutem Empfang höhere Datenraten ermöglichen kann. Lass beide Bänder im Normalbetrieb verfügbar, sofern kein konkreter Grund für andere Einstellungen besteht.
 
 Weiterlesen: [Router richtig platzieren](/verstehen/wlan-router-richtig-platzieren/).
 
 ## Lösung 2: WLAN-Repeater richtig platzieren
 
-Ein Repeater empfängt das vorhandene WLAN und stellt es an einem weiteren Ort bereit. Er gehört **nicht direkt ins Funkloch**, sondern dorthin, wo das Signal vom Router noch ausreichend stark ist.
+Ein Repeater empfängt das vorhandene WLAN und stellt es an einem weiteren Ort bereit. Er gehört nicht direkt ins Funkloch, sondern dorthin, wo das Signal vom Router noch ausreichend stark ist.
 
-Bei mehreren massiven Wänden kann ein Funk-Repeater an Grenzen stoßen. Auch die erreichbare Geschwindigkeit kann sinken, weil Daten über eine zusätzliche Funkstrecke übertragen werden.
+Beispiel: Der Router steht im Wohnzimmer, das Arbeitszimmer liegt hinter zwei Wänden. Wenn im Flur noch guter Empfang vorhanden ist, kann dort ein Repeater sinnvoller sein als direkt im Arbeitszimmer. Prüfe nach der Einrichtung sowohl die Verbindung zum Router als auch den Empfang am Schreibtisch. Eine zusätzliche Funkstrecke kann die erreichbare Datenrate reduzieren.
 
 Weiterlesen: [WLAN-Repeater richtig platzieren](/verstehen/wlan-repeater-richtig-platzieren/).
 
@@ -79,49 +81,56 @@ Weiterlesen: [WLAN-Repeater richtig platzieren](/verstehen/wlan-repeater-richtig
 
 Ein Mesh-System verbindet mehrere WLAN-Stationen und erleichtert die Versorgung einer größeren Wohnung oder mehrerer Etagen. Viele Systeme nutzen einen gemeinsamen WLAN-Namen und unterstützen den Wechsel zwischen Stationen.
 
-**Aber:** Mesh überwindet dicke Wände nicht automatisch. Wenn die Stationen untereinander nur ein schwaches Funksignal haben, bleibt die Verbindung langsam oder instabil.
+Mesh überwindet dicke Wände jedoch nicht automatisch. Bei einer schwachen Funkverbindung zwischen den Stationen kann auch das WLAN am Endgerät langsam sein.
 
-Besonders sinnvoll ist **Mesh mit LAN-Backhaul**: Die Stationen sind über Netzwerkkabel verbunden und müssen die Daten nicht durch mehrere Wände funken.
+Hilfreich ist deshalb ein Mesh-System mit **LAN-Backhaul**: Die Stationen sind über Netzwerkkabel verbunden. Prüfe vor dem Kauf, ob Router und Stationen den gewünschten Mesh-Betrieb über LAN unterstützen. Ein gewöhnlicher Access Point kann eine kabelgebundene Alternative sein, auch wenn keine gemeinsame Mesh-Steuerung möglich ist.
 
-Mehr dazu: [WLAN-Repeater-Vergleich](/vergleiche/wlan-repeater-vergleich/).
+Mehr dazu: [Mesh-WLAN verstehen](/verstehen/mesh-wlan-wie-funktioniert/) und [WLAN-Repeater-Vergleich](/vergleiche/wlan-repeater-vergleich/).
 
 ## Lösung 4: Powerline über die Stromleitung
 
 Powerline-Adapter übertragen Netzwerkdaten über die vorhandene Elektroinstallation. Das kann einen entfernten Raum erreichen, ohne ein neues Netzwerkkabel durch die Wohnung zu verlegen.
 
-Die Geschwindigkeit und Stabilität hängen jedoch unter anderem von Leitungen, Stromkreisen und elektrischen Störquellen ab. Powerline ist daher **keine garantierte Lösung für jeden Altbau**.
+Die Geschwindigkeit und Stabilität hängen unter anderem von Leitungen, Stromkreisen und elektrischen Störquellen ab. Powerline ist daher keine garantierte Lösung für jeden Altbau.
 
-Für einen aussagekräftigen Versuch die Adapter möglichst direkt in Wandsteckdosen stecken und die Verbindung am gewünschten Standort testen. Ein Powerline-Set mit WLAN kann dort zusätzlich einen WLAN-Zugangspunkt bereitstellen.
+Stecke die Adapter nach Herstelleranleitung möglichst direkt in geeignete Wandsteckdosen und prüfe die Verbindung am gewünschten Standort auch bei normaler Nutzung anderer Elektrogeräte. Ein Powerline-Set mit WLAN kann dort zusätzlich einen Zugangspunkt bereitstellen.
 
-Weiterlesen: [Powerline vs. Mesh](/vergleiche/powerline-oder-mesh-wlan/).
+Weiterlesen: [Powerline oder Mesh](/vergleiche/powerline-oder-mesh-wlan/).
 
 ## Lösung 5: LAN-Kabel und Access Point
 
-Wenn dauerhaft eine stabile Verbindung für Homeoffice, Streaming oder mehrere Geräte benötigt wird, ist ein Netzwerkkabel häufig die zuverlässigste Grundlage.
+Wenn dauerhaft eine stabile Verbindung für Homeoffice, Streaming oder mehrere Geräte benötigt wird, ist ein Netzwerkkabel häufig die verlässlichste Grundlage.
 
-Ein Access Point am Kabelende erzeugt im entfernten Raum ein eigenes WLAN. So muss die Verbindung zum Router nicht durch dicke Wände gefunkt werden.
+Bei einem feststehenden PC oder Fernseher mit LAN-Anschluss genügt möglicherweise schon das Kabel. Ein zusätzlicher Access Point lohnt sich insbesondere dann, wenn im entfernten Zimmer auch Smartphones, Tablets oder andere WLAN-Geräte versorgt werden sollen. Die Verbindung zum Router muss dann nicht durch dicke Wände gefunkt werden.
 
-Für Mietwohnungen kann eine unauffällige, rückbaubare Kabelführung eine Option sein. Bei Bohrungen oder baulichen Änderungen vorher die erforderliche Zustimmung klären.
+Für Mietwohnungen kann eine unauffällige, rückbaubare Kabelführung eine Option sein. Kläre vor Bohrungen oder baulichen Änderungen, ob eine Zustimmung erforderlich ist.
 
 ## Typische Fehler vermeiden
 
-- **Repeater im Funkloch:** Er kann nur das weitergeben, was er selbst empfängt.
-- **Mesh-Stationen zu weit auseinander:** Auch Mesh braucht eine gute Verbindung zwischen den Geräten.
-- **Powerline blind kaufen:** Die Elektroinstallation kann die Leistung stark begrenzen.
-- **Nur auf beworbene Maximalgeschwindigkeiten achten:** Entscheidend ist die tatsächliche Verbindung in der Wohnung.
-- **Internetproblem mit WLAN-Problem verwechseln:** Erst direkt am Router testen.
+- **Repeater im Funkloch:** Ein schwaches Eingangssignal bleibt ein Engpass.
+- **Mesh-Stationen zu weit auseinander:** Auch Mesh benötigt eine gute Verbindung zwischen den Geräten.
+- **Powerline blind kaufen:** Die Strominstallation kann die mögliche Leistung deutlich begrenzen.
+- **Nur auf beworbene Maximalgeschwindigkeiten achten:** Entscheidend ist die tatsächliche Verbindung in der eigenen Wohnung.
+- **Internetproblem mit WLAN-Problem verwechseln:** Erst den Anschluss direkt am Router prüfen.
 
 ## Fazit: Welche Lösung lohnt sich?
 
-Für einen einzelnen schlecht versorgten Raum kann ein richtig platzierter Repeater ausreichen. Bei mehreren Räumen ist Mesh oft komfortabler. Wenn massive Wände die Funkverbindung stark beeinträchtigen, ist ein **LAN-Kabel mit Access Point** meist die verlässlichste Lösung. Powerline kann eine praktische Alternative sein, sollte aber vor Ort getestet werden.
+Für einen einzelnen schlecht versorgten Raum kann ein richtig platzierter Repeater ausreichen. Bei mehreren Räumen kann ein kompatibles Mesh-System die Nutzung erleichtern. Wenn massive Wände die Funkverbindung stark beeinträchtigen, ist eine LAN-Verbindung, bei Bedarf ergänzt durch einen Access Point, meist die verlässlichste Wahl. Powerline kann eine Alternative sein, deren Eignung sich erst vor Ort zeigt.
 
-Die beste Reihenfolge lautet: **Ursache prüfen, Router optimieren, Verbindung messen und erst dann Geräte kaufen.**
+Die beste Reihenfolge lautet: Ursache eingrenzen, Router optimieren, Verbindung erneut prüfen und erst dann Geräte kaufen.
 
 ## Weitere hilfreiche Ratgeber
 
 - [WLAN-Reichweite erhöhen](/verstehen/wlan-reichweite-erhoehen/)
 - [WLAN-Probleme lösen](/verstehen/wlan-probleme-loesen/)
-- [Repeater richtig platzieren](/verstehen/wlan-repeater-richtig-platzieren/)
 - [Router richtig platzieren](/verstehen/wlan-router-richtig-platzieren/)
-- [Powerline vs. Mesh](/vergleiche/powerline-oder-mesh-wlan/)
 - [Netzwerk-Geräte ansehen](/empfehlungen/netzwerk/)
+
+## Quellen und fachliche Hinweise
+
+- [Bundesnetzagentur – Breitbandmessung](https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Breitband/Breitbandmessung/start.html)
+- [Breitbandmessung – Fragen und Antworten zum Festnetz](https://support.breitbandmessung.de/festnetz/fragen-und-antworten)
+- [Telekom – WLAN optimieren](https://www.telekom.de/hilfe/geraete/service/wlan/optimieren)
+- [FRITZ! – Hinweise zur Positionierung von Mesh-Repeatern und Powerline-Geräten](https://fritz.com/apps/knowledge-base/FRITZ-Box-7590/3420_Mesh-Repeater-im-FRITZ-Heimnetz-optimal-positionieren/)
+
+Dieser Ratgeber stützt sich auf die dokumentierten technischen Grundlagen. Das Wohnungsbeispiel dient der Veranschaulichung und ist kein eigener Produkttest.
